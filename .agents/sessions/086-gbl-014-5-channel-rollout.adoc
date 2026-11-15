@@ -1,0 +1,73 @@
+= Session 086 — GBL-014-5 / GBL-014-4 / GBL-013-10 (planner)
+:toc:
+
+:_date_: 2026-11-15
+:_borough_: Manhattan (planner-gradle, N2)
+:_session_precedente_: 085 (GBL-013 vague 2 : CI sur l'image de runtime)
+:_statut_: ✅ rollout livré, CI verte
+
+== Contexte
+
+Session globale 229 (2026-11-15). Deux chantiers transverses touchent le
+borough :
+
+. **GBL-014-5** — le canal de publication devient une **propriété du build**
+   (`-Pchannel`, défaut `jitpack`), jamais une branche. Un tag `vX.Y.Z` sert le
+   même commit sur les deux canaux.
+. **GBL-014-4** — shim `conventions-plugin` `0.0.18 → 0.0.19`.
+. **GBL-013-10** — dernière LTS Node : actions `node24`-natives et image CI
+   `cccp-ci-base` rebâtie sur Node 26.13.1.
+
+Cadrages : `.agents/CADRAGE_EPIC_GBL_014_DUAL_CHANNEL.adoc` et
+`.agents/CADRAGE_EPIC_GBL_013_PORTABILITE_CI.adoc` (racine workspace).
+
+== Changements
+
+* `50759ed` — **GBL-014-5** : `settings.gradle.kts` (racine **et**
+  `planner-plugin`) conditionnels sur
+  `providers.gradleProperty("channel").getOrElse("jitpack")` ; dépôt JitPack +
+  shim `useModule(...)` **seulement** en `jitpack` ; `ci/run.sh` passe
+  `-Pchannel="$channel"` sur `fast`/`test` (`:planner-plugin:build`). Note :
+  planner n'enregistre pas `verifyChannel` (le sous-build n'applique pas
+  `.publishing` directement).
+* `979d8a1` — **GBL-014-4** : shim `conventions-plugin` `0.0.18 → 0.0.19`
+  (racine + sous-build). Aucun pin `0.0.20` disponible dans ce lot.
+* `116f1b8` — **GBL-013-10** : actions `node24`-natives — `test.yml`
+  (`checkout@v7`, `setup-gradle@v6`) et `decompose.yml` (`checkout@v7`,
+  `setup-java@v6`, `upload-artifact@v7`). `decompose.yml` reste **hôte**
+  (Ollama + clés LLM).
+* `c0e84b2` — **GBL-013-10** : image `cccp-ci-base` re-pinée
+  `sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f`
+  (Node 26.13.1).
+* Aucun code de production modifié ; aucun test exécuté en local
+  (Local = Build, Tests = CI).
+
+== Preuves CI
+
+| Commit | Workflow | Run | Résultat
+| `50759ed` | `Test` | `43660605330` | ✅
+| `979d8a1` | `Test` | `43672573254` | ✅
+| `116f1b8` | `Test` | `43683431751` | ✅
+| `c0e84b2` | `Test` | `43690094340` | ✅
+
+Zéro secret, zéro publication, zéro bump de version.
+
+== Fichiers touchés
+
+* `settings.gradle.kts`
+* `planner-plugin/settings.gradle.kts`
+* `ci/run.sh`
+* `.github/workflows/test.yml`
+* `.github/workflows/decompose.yml`
+
+== Reste à faire
+
+* **Maintenance** (aucun blocage canal) : PLN-REVIEW-5 (`lifecycleEnabled`
+  `@Input` + `-Pagent.lifecycle`), PLN-REVIEW-6 (purge commentaires FR),
+  PLN-REVIEW-3 (câblage lifecycle), PLN-REVIEW-4 / PLN-DEP-ALIGN (koog
+  `0.8.0 → 1.3.0` + publication par tag).
+* **PLN-REVIEW-2** 🔴 bloqué cross-borough (codebase unshading +
+  `vibecoding-contracts 0.0.2`).
+* Transverse : `bakery` (catalogue relabellé reverté), `container-provision`
+  et racines agrégateurs sans `verifyChannel`, Sonatype 130791 après reset
+  (GBL-014 US-6/US-7), GBL-013 US-7 (workflows `office` bloqués).

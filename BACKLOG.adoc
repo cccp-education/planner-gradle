@@ -795,3 +795,14 @@ CI verte `43469704793` / `43463706127`. Aucun item backlog nouveau : la suite
 est de la **maintenance** (PLN-REVIEW-5/6/3/4, PLN-DEP-ALIGN) ; PLN-REVIEW-2
 reste bloqué cross-borough. Rapport
 `.agents/sessions/084-cnv-17-jitpack-channel.adoc`.
+
+== Session 086 — GBL-014-5 (canal) + GBL-014-4 (shim) + GBL-013-10 (Node 26)
+
+_Note de gouvernance (aucune US créée)._ Rollout du canal (GBL-014-5) :
+`settings.gradle.kts` (racine + `planner-plugin`) conditionnels sur `-Pchannel`
+(défaut `jitpack`) — dépôt JitPack + shim `useModule(...)` seulement en
+`jitpack` ; `ci/run.sh` passe `-Pchannel`. GBL-014-4 : shim conventions `0.0.19`.
+GBL-013-10 : actions `node24`-natives (`test.yml`, `decompose.yml` reste hôte)
+et image `cccp-ci-base` re-pinée `sha256:03ead378…` (Node 26.13.1).
+**✅ TERMINÉ (S-086)** — CI `Test` verte sur les 4 commits. Rapport
+`.agents/sessions/086-gbl-014-5-channel-rollout.adoc`.

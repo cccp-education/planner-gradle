@@ -4,6 +4,7 @@
 _Regles absolues_ : voir `AGENT.adoc`
 _DAG_ : N2 — Plugin Gradle de planification (Regle 4bis)
 
+_Derniere mise a jour_ : 2026-11-15 (S-086 — **GBL-014-5** canal conditionnel (`-Pchannel`, défaut `jitpack`) racine + `planner-plugin`, **GBL-014-4** shim `conventions-plugin 0.0.19`, **GBL-013-10** actions `node24`-natives (`test.yml`, `decompose.yml`) + image `cccp-ci-base@sha256:03ead378…` (Node 26.13.1) ; CI `Test` verte — `43660605330`, `43672573254`, `43683431751`, `43690094340`. Rapport `.agents/sessions/086-gbl-014-5-channel-rollout.adoc`.)
 _Derniere mise a jour_ : 2026-11-14 (S-085 — **GBL-013 vague 2** ✅ — `ci/run.sh` (`fast`/`test` = `:planner-plugin:build`) + `test.yml` épinglé sur `cccpeducation/cccp-ci-base@sha256:4722c1bc…` ; run `43501424995` VERT. `decompose.yml` reste hôte.)
 _Derniere mise a jour_ : 2026-11-14 (S-084 — **CNV-17 JitPack canal unique** : contrats N0 en coordonnées `com.github.cccp-education.workspace-bom:*:0.0.136`, `codebase-plugin 0.0.17 → 0.0.18` (0.0.17 absent de JitPack), shim `conventions-plugin:0.0.17` sans préfixe `v`, JitPack en résolution de dépendances. CI verte `43469704793` / `43463706127`. Antérieur S-082 : PLN-REVIEW-2 bloqué (shading `codebase-plugin`), revert `f4231f5`, CI `40267950103`.)
 _Session terminee_ : 085 — GBL-013 vague 2, rapport `.agents/sessions/085-gbl-013-wave2.adoc`.
