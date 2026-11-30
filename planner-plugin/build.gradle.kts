@@ -29,13 +29,13 @@ dependencies {
     implementation(libs.bundles.arrow)
 
     // N0 codebase contracts — source unique de vérité (ContextChannel, ChannelBudget, CompositeContext, CompositeContextConfig)
-    implementation("com.github.cccp-education.workspace-bom:codebase-contracts:0.0.136")
+    implementation(ws.codebase.contracts)
 
     // N0 agent contracts — source unique de vérité (Plan, Epic, UserStory, GradleTask, TaskType, AgentState)
-    implementation("com.github.cccp-education.workspace-bom:agent-contracts:0.0.136")
+    implementation(ws.agent.contracts)
 
     // N1 codebase — LLM socle (EPIC PLN-LLM-HUB): LlmBuildService + LlmProvider
-    implementation(libs.codebase.plugin)
+    implementation(ws.codebase.plugin)
 
     testImplementation(kotlin("test-junit5"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
