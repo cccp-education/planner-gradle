@@ -17,3 +17,5 @@
   (Node 26.13.1).
 * CI `Test` verte sur les 4 commits (`43660605330` → `43690094340`).
 * Rapport `.agents/sessions/086-gbl-014-5-channel-rollout.adoc`.
+
+[2026-11-30] Session 087 — canal dual (Central + Portal), JitPack desactive, defaut `central` ; publication Central/Portal, migration central, conventions 0.0.20, BOM 0.0.140.
