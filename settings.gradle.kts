@@ -30,6 +30,15 @@ dependencyResolutionManagement {
         mavenLocal()
         mavenCentral()
     }
+    versionCatalogs {
+        create("ws") {
+            if (publicationChannel == "central") {
+                from("education.cccp:workspace-catalog:0.0.139")
+            } else {
+                from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136")
+            }
+        }
+    }
 }
 
 plugins { id("org.gradle.toolchains.foojay-resolver-convention").version("1.0.0") }
