@@ -68,3 +68,5 @@ Publication JitPack de planner-plugin 0.0.2. JitPack : 0.0.2 — POM HTTP 200. S
 Run `43501424995` **VERT** (commit `a8cd68a`). Rapport
 `.agents/sessions/085-gbl-013-wave2.adoc`.
 
+
+[2026-11-30] Session 087 — canal dual + planner 0.0.2. Catalogue ws (racine + plugin) ; publication planner-plugin 0.0.2 (Central + Portal) ; defaut central ; conventions 0.0.20.
