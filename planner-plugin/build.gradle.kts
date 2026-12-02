@@ -117,17 +117,11 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    pomName = "Planner Gradle Plugin"
+    pomDescription = gradlePlugin.plugins.getByName("planner").description
 }
 
 publishing {
-    publications {
-        withType<MavenPublication> {
-            pom {
-                name.set("Planner Gradle Plugin")
-                description.set(gradlePlugin.plugins.getByName("planner").description)
-            }
-        }
-    }
     repositories {
         mavenCentral()
     }
