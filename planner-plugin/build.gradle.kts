@@ -1,4 +1,3 @@
-import org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 
 plugins {
     alias(libs.plugins.publish)
@@ -42,9 +41,6 @@ dependencies {
 
 tasks.withType<Test> {
     jvmArgs("-XX:+EnableDynamicAgentLoading")
-    testLogging {
-        exceptionFormat = FULL
-    }
 }
 
 tasks.named("pluginUnderTestMetadata").configure {
@@ -87,9 +83,6 @@ val integrationTest =
             excludeTestsMatching("planning.steps.CucumberTestRunner")
         }
         jvmArgs("-XX:+EnableDynamicAgentLoading")
-        testLogging {
-            exceptionFormat = FULL
-        }
     }
 
 gradlePlugin {
