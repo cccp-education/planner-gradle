@@ -60,7 +60,7 @@ jobs:
         if: ${{ github.event.inputs.feature_request_id != '' }}
         run: |
           git config user.name "ci-bot"
-          git config user.email "ci-bot@cheroliv.com"
+          git config user.email "ci-bot@cccp.education"
           git add features/plans/
           git commit -m "ci: plan for ${{ github.event.inputs.feature_request_id }}" || true
           git push
