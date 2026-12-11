@@ -72,3 +72,13 @@ Run `43501424995` **VERT** (commit `a8cd68a`). Rapport
 [2026-11-30] Session 087 — canal dual + planner 0.0.2. Catalogue ws (racine + plugin) ; publication planner-plugin 0.0.2 (Central + Portal) ; defaut central ; conventions 0.0.20.
 
 [2026-12-01] Session 088 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `planner-gradle/.agents/sessions/088-conventions-adoption.adoc`.
+
+
+text:::
+
+== Kotlin 2.5.0 alignment (2026-12-11)
+
+* Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
+* Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
+
+text:::
