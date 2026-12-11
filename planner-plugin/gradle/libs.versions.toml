@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 planner = "0.0.2"
 plugin-publish = "2.2.1"
 kotlinx-serialization = "1.7.3"

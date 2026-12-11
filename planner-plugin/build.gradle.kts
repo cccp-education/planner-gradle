@@ -1,11 +1,11 @@
 
 plugins {
     alias(libs.plugins.publish)
-    id("education.cccp.build.gradle-plugin") version "0.0.27"
-    id("education.cccp.build.publishing") version "0.0.27"
-    id("education.cccp.build.cucumber") version "0.0.27"
-    id("education.cccp.build.lint") version "0.0.27"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.10"
+    id("education.cccp.build.gradle-plugin") version "0.0.28"
+    id("education.cccp.build.publishing") version "0.0.28"
+    id("education.cccp.build.cucumber") version "0.0.28"
+    id("education.cccp.build.lint") version "0.0.28"
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
 }
 
 group = "education.cccp"
