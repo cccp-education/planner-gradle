@@ -86,8 +86,8 @@ val integrationTest =
     }
 
 gradlePlugin {
-    website.set("https://github.com/cheroliv/planner-gradle/")
-    vcsUrl.set("https://github.com/cheroliv/planner-gradle.git")
+    website.set("https://github.com/cccp-education/planner-gradle/")
+    vcsUrl.set("https://github.com/cccp-education/planner-gradle.git")
 
     plugins {
         create("planner") {
@@ -101,7 +101,7 @@ gradlePlugin {
                 """
                 Planning Expert — decomposes a high-level intention (natural language)
                 into a structured execution plan (EPICs → User Stories → Gradle tasks)
-                via LLM (LangChain4j + DeepSeek-v4-pro). Outputs structured stdout.
+                via LLM (LangChain4j). Outputs structured stdout.
                 """.trimIndent()
             tags.set(listOf("planning", "llm", "langchain4j", "agile", "backlog"))
         }
