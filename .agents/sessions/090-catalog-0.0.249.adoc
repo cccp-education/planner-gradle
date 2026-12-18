@@ -1,0 +1,13 @@
+= Session 090 — Re-pin catalogue 0.0.249
+:session: 90
+:borough: Manhattan — planner-gradle
+:date: 2026-12-18
+
+== Mission
+Activer la vague 0.0.249 chez le consommateur planner (racine + planner-plugin).
+
+== Correctif
+* `settings.gradle.kts` (racine + plugin) catalogue `0.0.248 → 0.0.249` (commit `901eb5e`) ; compiles VERTS.
+
+== Vérifications
+* CI `test.yml` verte. Zéro test local, zéro publication.
