@@ -1,5 +1,11 @@
 = HISTORIQUE DES SESSIONS — Planner Gradle
+
 :date: 2026-09-10
+
+== Session 091 — 2026-12-18
+
+Titre:: Re-pin catalogue 0.0.250
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
 
 [cols="2,2,3,3", options="header"]
 |===

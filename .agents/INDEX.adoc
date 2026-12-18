@@ -1,6 +1,9 @@
 = INDEX — Planner Gradle
+
 :toc:
 
+
+_Derniere mise a jour_ : 2026-12-18 — Session 091 — Re-pin catalogue 0.0.250. Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
 _Regles absolues_ : voir `AGENT.adoc`
 _DAG_ : N2 — Plugin Gradle de planification (Regle 4bis)
 

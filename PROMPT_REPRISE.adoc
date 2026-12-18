@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — planner-gradle (Session 086 terminée — canal dual + Node LTS)
-:session: 087
+:session: 091
 :date: 2026-11-15
 :etat: ✅ GBL-014-5 / GBL-014-4 / GBL-013-10 livrés, CI verte ; suite = maintenance.
 
@@ -62,3 +62,8 @@ Ordre recommandé (aucun blocage canal) :
   (jamais `git add -A` en cas de session parallèle).
 * Piège : un JAR N1 peut **shader** un contrat N0 (PLN-REVIEW-2) ; corriger la
   source du shade, jamais par réflexion.
+
+== Clôture S-091 — Re-pin catalogue 0.0.250
+
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+Rapport : `.agents/sessions/091-catalog-0.0.250.adoc`.

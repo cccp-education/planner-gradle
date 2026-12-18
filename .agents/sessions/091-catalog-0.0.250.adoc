@@ -1,0 +1,14 @@
+= Session 091 — Re-pin catalogue 0.0.250
+:session: 091
+:borough: Manhattan — planner-gradle
+:date: 2026-12-18
+
+== Mission
+Adopter le catalogue/BOM `0.0.250` (vague stdlib issue #5).
+
+== Livré
+* Racine `settings.gradle.kts` et `planner-plugin/settings.gradle.kts` :
+  `workspace-catalog 0.0.249 → 0.0.250`.
+
+== Preuves
+* `compileKotlin` VERT (planner-plugin).
