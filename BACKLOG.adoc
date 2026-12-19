@@ -806,3 +806,4 @@ GBL-013-10 : actions `node24`-natives (`test.yml`, `decompose.yml` reste hôte)
 et image `cccp-ci-base` re-pinée `sha256:03ead378…` (Node 26.13.1).
 **✅ TERMINÉ (S-086)** — CI `Test` verte sur les 4 commits. Rapport
 `.agents/sessions/086-gbl-014-5-channel-rollout.adoc`.
+* [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-092.
