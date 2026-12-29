@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.5.0"
-planner = "0.0.2"
+planner = "0.0.3"
 plugin-publish = "2.2.1"
 kotlinx-serialization = "1.7.3"
 langchain4j = "1.22.0"
