@@ -1,10 +1,10 @@
 
 plugins {
     alias(libs.plugins.publish)
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.cucumber") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
+    id("education.cccp.build.gradle-plugin") version "0.0.56"
+    id("education.cccp.build.publishing") version "0.0.56"
+    id("education.cccp.build.cucumber") version "0.0.56"
+    id("education.cccp.build.lint") version "0.0.56"
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
 }
 
@@ -37,10 +37,6 @@ dependencies {
 
     testImplementation(kotlin("test-junit5"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-tasks.withType<Test> {
-    jvmArgs("-XX:+EnableDynamicAgentLoading")
 }
 
 tasks.named("pluginUnderTestMetadata").configure {
