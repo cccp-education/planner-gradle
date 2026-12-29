@@ -1,5 +1,15 @@
 
 
+== Session 093 — 2026-12-29 — CNV-21-2 : rollout conventions 0.0.56
+
+=== Fait
+* 4 pins `education.cccp.build.*` `0.0.32 → 0.0.56` (`gradle-plugin`, `publishing`, `cucumber`, `lint`).
+* Suppression du bloc `tasks.withType<Test> { jvmArgs(...) }` redondant.
+* `compileKotlin` + `validatePlugins` VERTS ; commit `49a5a10` ; aucune publication/bump/tag.
+
+=== Prochaine session
+* Maintenance sur demande pilote ; surveiller `auditConventionsAdoption`.
+
 == Session 092 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
 
 === Fait

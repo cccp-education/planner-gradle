@@ -1,9 +1,10 @@
 = INDEX — Planner Gradle
-_Derniere mise a jour_ : 2026-12-19 — Session 092 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/092-catalog-0.0.251.adoc`._
+_Derniere mise a jour_ : 2026-12-29 — Session 093 — CNV-21-2 : conventions `0.0.32 → 0.0.56` (4 pins) + `jvmArgs` test redondant supprimé ; `compileKotlin` + `validatePlugins` VERTS ; commit `49a5a10` ; aucune publication. Rapport `.agents/sessions/093-cnv-21-2-rollout-conventions-0.0.56.adoc`._
 
 :toc:
 
 
+_Derniere mise a jour_ : 2026-12-19 — Session 092 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/092-catalog-0.0.251.adoc`._
 _Derniere mise a jour_ : 2026-12-18 — Session 091 — Re-pin catalogue 0.0.250. Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
 _Regles absolues_ : voir `AGENT.adoc`
 _DAG_ : N2 — Plugin Gradle de planification (Regle 4bis)
@@ -11,10 +12,13 @@ _DAG_ : N2 — Plugin Gradle de planification (Regle 4bis)
 _Derniere mise a jour_ : 2026-11-15 (S-086 — **GBL-014-5** canal conditionnel (`-Pchannel`, défaut `jitpack`) racine + `planner-plugin`, **GBL-014-4** shim `conventions-plugin 0.0.19`, **GBL-013-10** actions `node24`-natives (`test.yml`, `decompose.yml`) + image `cccp-ci-base@sha256:03ead378…` (Node 26.13.1) ; CI `Test` verte — `43660605330`, `43672573254`, `43683431751`, `43690094340`. Rapport `.agents/sessions/086-gbl-014-5-channel-rollout.adoc`.)
 _Derniere mise a jour_ : 2026-11-14 (S-085 — **GBL-013 vague 2** ✅ — `ci/run.sh` (`fast`/`test` = `:planner-plugin:build`) + `test.yml` épinglé sur `cccpeducation/cccp-ci-base@sha256:4722c1bc…` ; run `43501424995` VERT. `decompose.yml` reste hôte.)
 _Derniere mise a jour_ : 2026-11-14 (S-084 — **CNV-17 JitPack canal unique** : contrats N0 en coordonnées `com.github.cccp-education.workspace-bom:*:0.0.136`, `codebase-plugin 0.0.17 → 0.0.18` (0.0.17 absent de JitPack), shim `conventions-plugin:0.0.17` sans préfixe `v`, JitPack en résolution de dépendances. CI verte `43469704793` / `43463706127`. Antérieur S-082 : PLN-REVIEW-2 bloqué (shading `codebase-plugin`), revert `f4231f5`, CI `40267950103`.)
+_Session terminee_ : 093 — CNV-21-2 rollout conventions `0.0.56`, rapport `.agents/sessions/093-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+_Session terminee_ : 092 — Re-pin catalogue/BOM 0.0.251, rapport `.agents/sessions/092-catalog-0.0.251.adoc`.
+_Session terminee_ : 091 — Re-pin catalogue/BOM 0.0.250, rapport `.agents/sessions/091-catalog-0.0.250.adoc`.
 _Session terminee_ : 085 — GBL-013 vague 2, rapport `.agents/sessions/085-gbl-013-wave2.adoc`.
 _Session terminee_ : 084 — CNV-17 JitPack canal unique, rapport `.agents/sessions/084-cnv-17-jitpack-channel.adoc`.
 _Sessions precedent_ : 083/082/081/080/079/078/077/076/075/074/073/072/071/070/069/068/067/066/065/064/063/062/061/060/059/058/057/056/053/052/051/050/049/048/019/011/010/009/008/007/006/005 ✅
-_Prochaine session_ : 086 — sur demande pilote — **maintenance** (CNV-17 clos côté planner). Chantiers disponibles : **PLN-REVIEW-5** (flag `agent.lifecycle`), **PLN-REVIEW-6** (purge FR), **PLN-REVIEW-3** (câblage lifecycle), **PLN-REVIEW-4** (koog 1.3.0), **PLN-DEP-ALIGN US-2/3**. **PLN-REVIEW-2 : bloqué cross-borough** (shading `codebase-plugin`). Voir PROMPT_REPRISE.
+_Prochaine session_ : 094 — sur demande pilote — **maintenance**. Chantiers disponibles : **PLN-REVIEW-5** (flag `agent.lifecycle`), **PLN-REVIEW-6** (purge FR), **PLN-REVIEW-3** (câblage lifecycle), **PLN-REVIEW-4** (koog 1.3.0), **PLN-DEP-ALIGN US-2/3**. **PLN-REVIEW-2 : bloqué cross-borough** (shading `codebase-plugin`). Voir PROMPT_REPRISE.
 
 '''
 == REGLES ABSOLUES
@@ -560,3 +564,10 @@ Publication JitPack de planner-plugin 0.0.2. JitPack : 0.0.2 — POM HTTP 200.
 Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
 
 _session terminee_ : 088 — Adoption convention CNV-19 (pins `0.0.25`, config manuelle supprimée). Rapport `planner-gradle/.agents/sessions/088-conventions-adoption.adoc`.
+
+== Session 093 — CNV-21-2 rollout conventions 0.0.56
+
+4 pins `education.cccp.build.*` `0.0.32 → 0.0.56` + suppression du bloc
+`jvmArgs` test redondant ; `compileKotlin` + `validatePlugins` VERTS ; commit
+`49a5a10` ; aucune publication/bump/tag ; surface consommateur non. Rapport
+`.agents/sessions/093-cnv-21-2-rollout-conventions-0.0.56.adoc`.

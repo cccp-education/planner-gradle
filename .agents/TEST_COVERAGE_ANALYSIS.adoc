@@ -92,3 +92,9 @@ Zéro test modifié — session de gouvernance pure (pattern S-057).
 == Session 087 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 093 (2026-12-29) — CNV-21-2 rollout conventions 0.0.56
+
+Session de build pur (gouvernance + pins) : aucun test modifié ou ajouté.
+`compileKotlin` + `validatePlugins` VERTS (Local = Build) ; preuve = CI.
+Aucune publication/bump/tag.

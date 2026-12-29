@@ -1,0 +1,39 @@
+= Session 093 — CNV-21-2 : Rollout conventions 0.0.56 (planner)
+
+:session: 093
+:date: 2026-12-29
+:type: maintenance / adoption cross-borough
+:statut: TERMINÉE
+
+== Mission
+
+Clôture de la session agentique CNV-21-2 pour `planner-gradle` : alignement
+des plugins de convention `education.cccp.build.*` sur `0.0.56` et suppression
+de la configuration redondante héritée (`jvmArgs` de test).
+
+== Livré
+
+* 4 pins `education.cccp.build.*` `0.0.32 → 0.0.56` dans
+  `planner-plugin/build.gradle.kts` (`gradle-plugin`, `publishing`,
+  `cucumber`, `lint`).
+* Suppression du bloc redondant `tasks.withType<Test> { jvmArgs("-XX:+EnableDynamicAgentLoading") }`
+  (fourni par la convention `0.0.56`).
+* `compileKotlin` + `validatePlugins` VERTS (Local = Build, aucun test local).
+* Commit déjà poussé : `49a5a10` — `refactor(planner): adopt conventions 0.0.56 and drop redundant test jvmArgs (CNV-21, S-097)`.
+* Aucun bump de version, aucune publication, aucun tag.
+* **Surface consommateur modifiée ? non.**
+
+== Gates
+
+[source,shell]
+----
+./gradlew :planner-plugin:compileKotlin :planner-plugin:validatePlugins
+# BUILD SUCCESSFUL
+----
+
+Local = Build, Tests = CI. Zéro secret, zéro code métier modifié.
+
+== Suite
+
+Session de gouvernance pure : aucune action dédiée. Surveiller
+`auditConventionsAdoption` à chaque release de `conventions-gradle`.
