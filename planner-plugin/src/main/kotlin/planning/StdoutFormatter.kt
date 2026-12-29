@@ -3,8 +3,8 @@ package planning
 import contracts.agent.Plan
 import contracts.agent.TaskType
 
-object StdoutFormatter {
-    fun format(plan: Plan): String =
+public object StdoutFormatter {
+    public fun format(plan: Plan): String =
         buildString {
             appendLine("[PLAN] title=\"${plan.title}\" totalPoints=${plan.totalPoints} estimatedSessions=${plan.estimatedSessions}")
             for (epic in plan.epics) {

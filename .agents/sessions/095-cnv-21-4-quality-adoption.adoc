@@ -1,0 +1,56 @@
+= Session 095 — CNV-21-4 : adoption de la convention `quality`
+:session: 095
+:date: 2026-12-29
+:borough: Manhattan — planner-gradle (N2)
+:type: adoption convention qualité (conventions 0.0.57)
+
+== Mission
+
+Adopter la convention gelée `education.cccp.build.quality` (conventions
+0.0.57) dans `planner-plugin`, sur le pattern pilote `document-gradle` (S-347)
+et `bureau-gradle` (S-009) : `allWarningsAsErrors`, explicit API strict sur
+`compileKotlin`, `abiValidation()`, `dependencyLocking.lockAllConfigurations()`.
+
+== Livré
+
+* `planner-plugin/build.gradle.kts` : `id("education.cccp.build.quality")`
+  ajouté au bloc `plugins {}` (sans version — jar conventions sur le classpath
+  via le settings plugin). Aucun autre changement de build.
+* **Explicit API** : 82 déclarations rendues explicites (`public`) dans les
+  18 fichiers `planner-plugin/src/main/kotlin/planning/**` + 9 types explicites
+  ajoutés (`const val ... : String`, propriétés/retours déjà typés conservés).
+  `compileKotlin` VERT sous `-Xexplicit-api=strict`.
+* **Warnings-as-errors** : `compileKotlin` + `compileTestKotlin` VERTS sous
+  `allWarningsAsErrors` (0 warning restant à corriger en main/test).
+* **ABI** : `api/planner-plugin.api` généré par `updateKotlinAbi` et commité
+  (`planner-plugin/api/planner-plugin.api`).
+* **Locks** : `./gradlew :planner-plugin:dependencies --write-locks` →
+  `planner-plugin/gradle.lockfile` (projet) + `settings-gradle.lockfile`
+  (racine, catalogue `workspace-catalog:0.0.268`).
+* Hygiène ktlint : 4 violations post-édition corrigées (`Unit` retour
+  redondant ×2, indentation `PlannerPortBuildService.kt` et `SpecReader.kt`).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `:planner-plugin:compileKotlin` VERT.
+* `:planner-plugin:compileTestKotlin` VERT.
+* `:planner-plugin:ktlintCheck` VERT.
+* `:planner-plugin:validatePlugins` VERT.
+* `:planner-plugin:checkKotlinAbi` VERT.
+* Aucun `test`/`check`/`build`/`functionalTest`/`cucumberTest` exécuté.
+* Aucun bump/publication/tag ; zéro secret ; zéro Python.
+* Surface consommateur modifiée ? **non**.
+
+== Fichiers
+
+* `planner-plugin/build.gradle.kts`
+* `planner-plugin/src/main/kotlin/planning/**` (18 fichiers, surface explicite)
+* `planner-plugin/api/planner-plugin.api` (nouveau)
+* `planner-plugin/gradle.lockfile` (nouveau)
+* `settings-gradle.lockfile` (nouveau, racine)
+* `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` (nouveau)
+* `BACKLOG.adoc`, `PROMPT_REPRISE.adoc`, `.agents/**` (gouvernance)
+
+== Preuve CI
+
+* (à compléter après le run manuel `test.yml` sur `cccp-education/planner`)

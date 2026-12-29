@@ -15,10 +15,10 @@ import java.time.Instant
  *
  * Pure file I/O: no Gradle, no LLM, no network.
  */
-object PlanPersistence {
-    const val PLAN_JSON = "plan.json"
-    const val METADATA_JSON = "metadata.json"
-    const val PLAN_ASCIIDOC = "plan.adoc"
+public object PlanPersistence {
+    public const val PLAN_JSON: String = "plan.json"
+    public const val METADATA_JSON: String = "metadata.json"
+    public const val PLAN_ASCIIDOC: String = "plan.adoc"
 
     private val mapper =
         jacksonObjectMapper()
@@ -29,7 +29,7 @@ object PlanPersistence {
      * and, when [asciiDoc] is supplied, the human-readable `plan.adoc` (the same
      * text as the stdout contract).
      */
-    fun write(
+    public fun write(
         plan: Plan,
         outputDir: File,
         model: String,
@@ -60,5 +60,5 @@ object PlanPersistence {
     }
 
     /** Reads a previously persisted `plan.json` (round-trip for consumers/tests). */
-    fun read(file: File): Plan = mapper.readValue(file, Plan::class.java)
+    public fun read(file: File): Plan = mapper.readValue(file, Plan::class.java)
 }

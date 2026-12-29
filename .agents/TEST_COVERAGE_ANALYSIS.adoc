@@ -102,3 +102,9 @@ Aucune publication/bump/tag.
 == Session 094 — CNV-21-4 rollout settings plugin build.workspace
 
 * Aucun test modifié.
+
+== Session 095 — CNV-21-4 adoption convention `quality`
+
+* Aucun test modifié (session de build/qualité : explicit API, ABI, lockfiles).
+* `compileTestKotlin` VERT sous `allWarningsAsErrors` ; aucun test local exécuté
+  (Local = Build, Tests = CI).

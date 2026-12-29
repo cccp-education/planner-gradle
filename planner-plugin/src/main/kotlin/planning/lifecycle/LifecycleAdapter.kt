@@ -5,8 +5,8 @@ import contracts.agent.AgentState
 import contracts.agent.Plan
 import planning.PlanningContext
 
-object LifecycleAdapter {
-    fun toContextReady(
+public object LifecycleAdapter {
+    public fun toContextReady(
         context: PlanningContext,
         eagerContext: String = "",
         ragContext: String = "",
@@ -27,7 +27,7 @@ object LifecycleAdapter {
             }.fold({ null }, { it })
     }
 
-    fun toPlanned(
+    public fun toPlanned(
         plan: Plan,
         intention: String,
         compositeContext: String = "",

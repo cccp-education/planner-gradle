@@ -14,15 +14,15 @@ import org.gradle.api.services.BuildServiceParameters
  * happens once per build in `PlanningPlugin` (via `registerPlannerPort`),
  * resolution happens in the consumer borough by shared-services name.
  */
-object PlannerPortRegistry {
+public object PlannerPortRegistry {
     @Volatile
     private var port: PlannerPort? = null
 
-    fun register(candidate: PlannerPort) {
+    public fun register(candidate: PlannerPort) {
         port = candidate
     }
 
-    fun resolve(): PlannerPort? = port
+    public fun resolve(): PlannerPort? = port
 }
 
 /**
@@ -34,25 +34,25 @@ object PlannerPortRegistry {
  * service by [SERVICE_NAME] via `gradle.sharedServices` — zero `planning.*`
  * import in codebase production code (cycle N1↔N2 stays dead, S-256).
  */
-abstract class PlannerPortBuildService : BuildService<PlannerPortBuildService.EmptyParams> {
+public abstract class PlannerPortBuildService : BuildService<PlannerPortBuildService.EmptyParams> {
     /** Marker parameters — the port lives in [PlannerPortRegistry]. */
-    interface EmptyParams : BuildServiceParameters
+    public interface EmptyParams : BuildServiceParameters
 
-    fun port(): PlannerPort =
+    public fun port(): PlannerPort =
         PlannerPortRegistry.resolve()
             ?: codebase.koog.plannerport.PlannerPort.NoOp
 
-    companion object {
+    public companion object {
         /**
          * Canonical shared-services name under which the service is
          * registered. codebase-side resolution looks this exact name up —
          * changing it is a breaking cross-borough contract change.
          */
-        const val SERVICE_NAME = "plannerPortService"
+        public const val SERVICE_NAME: String = "plannerPortService"
     }
 }
 
 /** Concrete subclass for plain instantiation in unit tests (no Gradle). */
-class ConcretePlannerPortBuildService : PlannerPortBuildService() {
-    override fun getParameters(): EmptyParams = object : EmptyParams {}
+public class ConcretePlannerPortBuildService : PlannerPortBuildService() {
+    public override fun getParameters(): EmptyParams = object : EmptyParams {}
 }

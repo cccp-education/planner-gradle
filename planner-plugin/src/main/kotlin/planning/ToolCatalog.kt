@@ -11,7 +11,7 @@ package planning
  * Consommé par `IntentionPlanner.buildPromptInternal` pour exposer le
  * catalogue au LLM.
  */
-object ToolCatalog {
+public object ToolCatalog {
     private val tools: List<Pair<String, String>> =
         listOf(
             "read_file" to "Read the contents of a file at the given path",
@@ -23,9 +23,9 @@ object ToolCatalog {
             "exec_gradle" to "Execute a Gradle task via ./gradlew",
         )
 
-    fun toolNames(): List<String> = tools.map { it.first }
+    public fun toolNames(): List<String> = tools.map { it.first }
 
-    fun description(name: String): String =
+    public fun description(name: String): String =
         tools.firstOrNull { it.first == name }?.second
             ?: throw IllegalArgumentException("Unknown tool: $name")
 
@@ -34,7 +34,7 @@ object ToolCatalog {
      * documenting the three `TaskType` variants and the mapping between
      * tool name and task fields.
      */
-    fun toPromptSection(): String =
+    public fun toPromptSection(): String =
         buildString {
             appendLine("Vibecoding tool catalogue (the plan may drive any of these):")
             for ((name, desc) in tools) {

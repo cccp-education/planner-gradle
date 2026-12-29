@@ -1,7 +1,26 @@
-= PROMPT_REPRISE — planner-gradle (Session 086 terminée — canal dual + Node LTS)
-:session: 091
-:date: 2026-11-15
-:etat: ✅ GBL-014-5 / GBL-014-4 / GBL-013-10 livrés, CI verte ; suite = maintenance.
+= PROMPT_REPRISE — planner-gradle (Session 095 terminée — CNV-21-4 qualité)
+:session: 096
+:date: 2026-12-29
+:etat: ✅ S-095 — CNV-21-4 : convention `quality` adoptée (explicit API, ABI, lockfiles) ; gates statiques VERTS ; CI manuelle en attente/verte ; aucune publication.
+
+== Session 095 — CNV-21-4 : adoption de la convention `quality`
+
+* `id("education.cccp.build.quality")` dans `planner-plugin/build.gradle.kts`
+  (`allWarningsAsErrors`, explicit API strict, `abiValidation()`, locking).
+* Explicit API : 82 déclarations `public` + 9 types explicites dans les
+  18 fichiers `planning.*` ; warnings-as-errors : 0 warning.
+* `api/planner-plugin.api` (`updateKotlinAbi`) + lockfiles
+  (`planner-plugin/gradle.lockfile`, `settings-gradle.lockfile` racine).
+* Gates : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi` VERTS (Local = Build, aucun test local).
+* Surface consommateur modifiée ? **non**.
+* Rapport `.agents/sessions/095-cnv-21-4-quality-adoption.adoc`.
+
+== Rappels
+
+* Local = Build, Tests = CI : compiler uniquement, jamais `test`/`check`.
+* Zéro Python ; English only code/tests/features (gouvernance `.adoc` FR).
+* Commit/push autorisés ; indexer explicitement les fichiers.
 
 == Session 086 accomplie — canal dual + shim + Node LTS
 

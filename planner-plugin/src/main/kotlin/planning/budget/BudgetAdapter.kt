@@ -2,15 +2,15 @@ package planning.budget
 
 import contracts.agent.RelevanceBudget
 
-data class RelevanceContext(
+public data class RelevanceContext(
     val eager: String,
     val rag: String,
     val graphify: String,
     val docs: String,
 )
 
-object BudgetAdapter {
-    fun applyRelevanceBudget(
+public object BudgetAdapter {
+    public fun applyRelevanceBudget(
         intention: String,
         eagerCtx: String,
         ragCtx: String,

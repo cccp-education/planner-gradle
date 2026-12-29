@@ -23,12 +23,12 @@ import planning.PlanningContext
  * tests, [LlmProviderChatModelAdapter] over the codebase LLM pool in
  * production wiring).
  */
-class KoogIntentionPlannerAdapter(
+public class KoogIntentionPlannerAdapter(
     private val model: ChatModel,
 ) : PlannerPort {
     private val log = LoggerFactory.getLogger(KoogIntentionPlannerAdapter::class.java)
 
-    override fun plan(
+    public override fun plan(
         intention: String,
         context: CompositeContext,
     ): PlanState {

@@ -14,14 +14,14 @@ import org.gradle.api.logging.Logger
 import planning.lifecycle.LifecycleAdapter
 import org.slf4j.LoggerFactory as Slf4jLoggerFactory
 
-object IntentionPlanner {
+public object IntentionPlanner {
     private val mapper =
         jacksonObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
 
     private const val MAX_ATTEMPTS = 3
 
-    fun plan(
+    public fun plan(
         intention: String,
         context: PlanningContext,
         specContents: List<SpecReader.SpecContent>,
@@ -32,7 +32,7 @@ object IntentionPlanner {
         return callLlm(model, prompt) { msg -> logger.lifecycle(msg) }
     }
 
-    fun plan(
+    public fun plan(
         intention: String,
         context: PlanningContext,
         specContents: List<SpecReader.SpecContent>,
@@ -47,7 +47,7 @@ object IntentionPlanner {
         return callLlm(model, prompt) { msg -> logger.lifecycle(msg) }
     }
 
-    fun plan(
+    public fun plan(
         intention: String,
         context: PlanningContext,
         specContents: List<SpecReader.SpecContent>,
@@ -74,7 +74,7 @@ object IntentionPlanner {
      *
      * Backward compat: the 4-String surcharges above are unchanged. This API is opt-in.
      */
-    fun plan(
+    public fun plan(
         state: AgentState.ContextReady,
         specContents: List<SpecReader.SpecContent>,
         model: ChatModel,

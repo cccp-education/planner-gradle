@@ -1,5 +1,6 @@
 = INDEX — Planner Gradle
-_Derniere mise a jour_ : 2026-12-29 — Session 094 — **CNV-21-4 : settings plugin `build.workspace`** : conventions `0.0.57`, catalogue `0.0.268`, `workspaceConventions`, plugins conventions sans version ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins` VERTS ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/094-cnv-21-4-settings-plugin-rollout.adoc`._
+_Derniere mise a jour_ : 2026-12-29 — Session 095 — **CNV-21-4 : convention `quality`** : explicit API (82 déclarations `public` + 9 types), warnings-as-errors, ABI `api/planner-plugin.api`, lockfiles ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins`/`checkKotlinAbi` VERTS ; surface consommateur **non**. Rapport `.agents/sessions/095-cnv-21-4-quality-adoption.adoc`._
+_Derniere mise a jour (anterieure)_ : 2026-12-29 — Session 094 — **CNV-21-4 : settings plugin `build.workspace`** : conventions `0.0.57`, catalogue `0.0.268`, `workspaceConventions`, plugins conventions sans version ; VERTS ; surface consommateur **non**. Rapport `.agents/sessions/094-cnv-21-4-settings-plugin-rollout.adoc`._
 _Derniere mise a jour (anterieure)_ : 2026-12-29 — Session 093 — CNV-21-2 : conventions `0.0.32 → 0.0.56` (4 pins) + `jvmArgs` test redondant supprimé ; `compileKotlin` + `validatePlugins` VERTS ; commit `49a5a10` ; aucune publication. Rapport `.agents/sessions/093-cnv-21-2-rollout-conventions-0.0.56.adoc`._
 
 :toc:
@@ -19,7 +20,8 @@ _Session terminee_ : 091 — Re-pin catalogue/BOM 0.0.250, rapport `.agents/sess
 _Session terminee_ : 085 — GBL-013 vague 2, rapport `.agents/sessions/085-gbl-013-wave2.adoc`.
 _Session terminee_ : 084 — CNV-17 JitPack canal unique, rapport `.agents/sessions/084-cnv-17-jitpack-channel.adoc`.
 _Sessions precedent_ : 083/082/081/080/079/078/077/076/075/074/073/072/071/070/069/068/067/066/065/064/063/062/061/060/059/058/057/056/053/052/051/050/049/048/019/011/010/009/008/007/006/005 ✅
-_Prochaine session_ : 094 — sur demande pilote — **maintenance**. Chantiers disponibles : **PLN-REVIEW-5** (flag `agent.lifecycle`), **PLN-REVIEW-6** (purge FR), **PLN-REVIEW-3** (câblage lifecycle), **PLN-REVIEW-4** (koog 1.3.0), **PLN-DEP-ALIGN US-2/3**. **PLN-REVIEW-2 : bloqué cross-borough** (shading `codebase-plugin`). Voir PROMPT_REPRISE.
+_Session terminee_ : 095 — CNV-21-4 convention `quality` (explicit API, ABI, locking), rapport `.agents/sessions/095-cnv-21-4-quality-adoption.adoc`.
+_Prochaine session_ : 096 — sur demande pilote — maintenance.
 
 '''
 == REGLES ABSOLUES

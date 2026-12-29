@@ -2,8 +2,8 @@ package planning.budget
 
 import contracts.context.ContextChannel
 
-object BudgetWiring {
-    fun resolveBudgetedContexts(
+public object BudgetWiring {
+    public fun resolveBudgetedContexts(
         intention: String,
         eagerCtx: String,
         ragCtx: String,

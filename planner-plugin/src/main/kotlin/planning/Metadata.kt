@@ -9,7 +9,7 @@ import java.io.File
  * Contrat de métadonnées conforme à TAXONOMIE_WORKSPACE.adoc §Format Pivot.
  * Tout borough producteur émet ce contrat à côté de sa sortie AsciiDoc.
  */
-data class Metadata(
+public data class Metadata(
     // Borough producteur
     val source: String,
     // Type de contenu (Plan, corpus, pipeline, quiz, etc.)
@@ -25,14 +25,14 @@ data class Metadata(
     // Boroughs dont ce contenu dépend
     val dependencies: List<String>,
 ) {
-    companion object {
+    public companion object {
         private val mapper: ObjectMapper =
             ObjectMapper()
                 .registerModule(KotlinModule.Builder().build())
                 .enable(SerializationFeature.INDENT_OUTPUT)
 
         /** Écrit le metadata.json dans le répertoire spécifié. */
-        fun writeTo(
+        public fun writeTo(
             dir: File,
             metadata: Metadata,
         ): File {

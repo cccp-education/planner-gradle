@@ -5,6 +5,8 @@ plugins {
     id("education.cccp.build.publishing")
     id("education.cccp.build.cucumber")
     id("education.cccp.build.lint")
+    // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
+    id("education.cccp.build.quality")
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
 }
 

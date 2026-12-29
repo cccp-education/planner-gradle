@@ -7,7 +7,7 @@ import contracts.agent.Plan
 import contracts.agent.TaskType
 import contracts.agent.UserStory
 
-data class LLMResponse(
+public data class LLMResponse(
     @field:JsonProperty("title")
     val title: String,
     @field:JsonProperty("epics")
@@ -18,7 +18,7 @@ data class LLMResponse(
     val estimatedSessions: String,
 )
 
-data class LLMEpic(
+public data class LLMEpic(
     @field:JsonProperty("name")
     val name: String,
     @field:JsonProperty("description")
@@ -29,14 +29,14 @@ data class LLMEpic(
     val userStories: List<LLMUserStory>,
 )
 
-data class LLMUserStory(
+public data class LLMUserStory(
     @field:JsonProperty("description")
     val description: String,
     @field:JsonProperty("tasks")
     val tasks: List<LLMTask>,
 )
 
-data class LLMTask(
+public data class LLMTask(
     @field:JsonProperty("description")
     val description: String,
     @field:JsonProperty("gradleTask")
@@ -53,7 +53,7 @@ data class LLMTask(
     val verifyHook: String? = null,
 )
 
-fun LLMResponse.toPlan(): Plan =
+public fun LLMResponse.toPlan(): Plan =
     Plan(
         title = title,
         epics = epics.map { it.toEpic() },

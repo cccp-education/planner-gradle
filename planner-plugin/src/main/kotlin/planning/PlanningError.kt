@@ -8,25 +8,25 @@ package planning
  * values carried by `Either<PlanningError, Plan>`; the exception is rebuilt
  * exactly once, at the public boundary.
  */
-sealed interface PlanningError {
+public sealed interface PlanningError {
     /** Which attempt produced the failure (1-based). */
-    val attempt: Int
+    public val attempt: Int
 
     /** Human-readable detail (exception message when available). */
-    val detail: String?
+    public val detail: String?
 
     /** Underlying cause, if any. */
-    val cause: Throwable?
+    public val cause: Throwable?
 
     /** The LLM call itself failed (transport, model error, …). */
-    data class LlmFailure(
+    public data class LlmFailure(
         override val attempt: Int,
         override val detail: String?,
         override val cause: Throwable? = null,
     ) : PlanningError
 
     /** The LLM answered but the response could not be parsed into a [Plan]. */
-    data class ParseFailure(
+    public data class ParseFailure(
         override val attempt: Int,
         override val detail: String?,
         override val cause: Throwable? = null,

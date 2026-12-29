@@ -6,8 +6,8 @@ import planning.llm.PlanningLlmService.aiProvider
 import planning.llm.PlanningLlmService.registerLlmBuildService
 import planning.llm.PlanningLlmService.registerPlannerPort
 
-class PlanningPlugin : Plugin<Project> {
-    override fun apply(project: Project) {
+public class PlanningPlugin : Plugin<Project> {
+    public override fun apply(project: Project) {
         val ext = project.extensions.create("planner", PlannerExtension::class.java)
         ext.aiProvider.convention("ollama")
         ext.planOutputDir.convention(project.layout.buildDirectory.dir("planner"))

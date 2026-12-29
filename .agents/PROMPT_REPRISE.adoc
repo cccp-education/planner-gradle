@@ -1,7 +1,19 @@
 = PROMPT_REPRISE — planner-plugin
-:session: 095
+:session: 096
 :date: 2026-12-29
-:etat: ✅ S-094 — CNV-21-4 : settings plugin `build.workspace` (conventions 0.0.57, catalogue 0.0.268) ; compiles + ktlint + validatePlugins VERTS ; aucune publication.
+:etat: ✅ S-095 — CNV-21-4 : convention `quality` adoptée (explicit API, ABI, lockfiles) ; gates statiques VERTS ; aucune publication.
+
+== Session 095 — CNV-21-4 : adoption de la convention `quality`
+
+* `education.cccp.build.quality` (conventions 0.0.57) appliquée ;
+  `allWarningsAsErrors`, explicit API strict (`compileKotlin`), `abiValidation()`,
+  `dependencyLocking.lockAllConfigurations()`.
+* 82 déclarations `public` + 9 types explicites ; `api/planner-plugin.api`
+  généré ; `planner-plugin/gradle.lockfile` + `settings-gradle.lockfile`.
+* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins` /
+  `checkKotlinAbi` VERTS. Aucun bump/publication/tag ; surface consommateur **non**.
+  Rapport `.agents/sessions/095-cnv-21-4-quality-adoption.adoc`.
+
 
 == Session 094 — CNV-21-4 rollout settings plugin `build.workspace`
 

@@ -25,3 +25,16 @@
 == Session 094 — CNV-21-4 rollout settings plugin build.workspace
 
 * Settings plugin 0.0.57 + catalogue 0.268.
+
+== Session 095 — 2026-12-29 — CNV-21-4 convention `quality`
+
+=== Fait
+* `education.cccp.build.quality` (conventions 0.0.57) : `allWarningsAsErrors`,
+  explicit API strict, `abiValidation()`, `dependencyLocking`.
+* 82 déclarations `public` + 9 types explicites ; `api/planner-plugin.api` ;
+  `planner-plugin/gradle.lockfile` + `settings-gradle.lockfile`.
+* Gates : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi` VERTS ; aucune publication/bump/tag.
+
+=== Prochaine session
+* Maintenance sur demande pilote.

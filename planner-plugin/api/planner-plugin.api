@@ -1,0 +1,327 @@
+public abstract class planning/DecomposeIntentionTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun decompose ()V
+	public abstract fun getAiProvider ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDocsContext ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEagerContext ()Lorg/gradle/api/provider/Property;
+	public abstract fun getGraphifyContext ()Lorg/gradle/api/provider/Property;
+	public abstract fun getIntention ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLlmService ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPlanOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getRagContext ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSpecsDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public final class planning/IntentionPlanner {
+	public static final field INSTANCE Lplanning/IntentionPlanner;
+	public final fun plan (Lcontracts/agent/AgentState$ContextReady;Ljava/util/List;Ldev/langchain4j/model/chat/ChatModel;Lorg/gradle/api/logging/Logger;)Lcontracts/agent/AgentState$Planned;
+	public final fun plan (Ljava/lang/String;Lplanning/PlanningContext;Ljava/util/List;Ldev/langchain4j/model/chat/ChatModel;Lorg/gradle/api/logging/Logger;)Lcontracts/agent/Plan;
+	public final fun plan (Ljava/lang/String;Lplanning/PlanningContext;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/langchain4j/model/chat/ChatModel;)Lcontracts/agent/Plan;
+	public final fun plan (Ljava/lang/String;Lplanning/PlanningContext;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/langchain4j/model/chat/ChatModel;Lorg/gradle/api/logging/Logger;)Lcontracts/agent/Plan;
+}
+
+public final class planning/LLMEpic {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)Lplanning/LLMEpic;
+	public static synthetic fun copy$default (Lplanning/LLMEpic;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;ILjava/lang/Object;)Lplanning/LLMEpic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPoints ()I
+	public final fun getUserStories ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class planning/LLMResponse {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;ILjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;ILjava/lang/String;)Lplanning/LLMResponse;
+	public static synthetic fun copy$default (Lplanning/LLMResponse;Ljava/lang/String;Ljava/util/List;ILjava/lang/String;ILjava/lang/Object;)Lplanning/LLMResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEpics ()Ljava/util/List;
+	public final fun getEstimatedSessions ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class planning/LLMResponseKt {
+	public static final fun toPlan (Lplanning/LLMResponse;)Lcontracts/agent/Plan;
+}
+
+public final class planning/LLMTask {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/TaskType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/TaskType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcontracts/agent/TaskType;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/Integer;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/TaskType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Lplanning/LLMTask;
+	public static synthetic fun copy$default (Lplanning/LLMTask;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/TaskType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Lplanning/LLMTask;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getExpectedOutput ()Ljava/lang/String;
+	public final fun getGradleTask ()Ljava/lang/String;
+	public final fun getMaxRetries ()Ljava/lang/Integer;
+	public final fun getTarget ()Ljava/lang/String;
+	public final fun getToolType ()Lcontracts/agent/TaskType;
+	public final fun getVerifyHook ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class planning/LLMUserStory {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lplanning/LLMUserStory;
+	public static synthetic fun copy$default (Lplanning/LLMUserStory;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplanning/LLMUserStory;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getTasks ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class planning/Metadata {
+	public static final field Companion Lplanning/Metadata$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lplanning/Metadata;
+	public static synthetic fun copy$default (Lplanning/Metadata;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplanning/Metadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDependencies ()Ljava/util/List;
+	public final fun getGeneratedAt ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getSessions ()I
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class planning/Metadata$Companion {
+	public final fun writeTo (Ljava/io/File;Lplanning/Metadata;)Ljava/io/File;
+}
+
+public final class planning/PlanPersistence {
+	public static final field INSTANCE Lplanning/PlanPersistence;
+	public static final field METADATA_JSON Ljava/lang/String;
+	public static final field PLAN_ASCIIDOC Ljava/lang/String;
+	public static final field PLAN_JSON Ljava/lang/String;
+	public final fun read (Ljava/io/File;)Lcontracts/agent/Plan;
+	public final fun write (Lcontracts/agent/Plan;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+	public static synthetic fun write$default (Lplanning/PlanPersistence;Lcontracts/agent/Plan;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/io/File;
+}
+
+public abstract class planning/PlannerExtension {
+	public fun <init> ()V
+	public abstract fun getAiProvider ()Lorg/gradle/api/provider/Property;
+	public abstract fun getIntention ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPlanOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getSpecsDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public final class planning/PlanningContext {
+	public static final field Companion Lplanning/PlanningContext$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lplanning/PlanningContext;
+	public static synthetic fun copy$default (Lplanning/PlanningContext;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplanning/PlanningContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIntention ()Ljava/lang/String;
+	public final fun getSpecs ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class planning/PlanningContext$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lplanning/PlanningContext$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lplanning/PlanningContext;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lplanning/PlanningContext;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class planning/PlanningContext$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class planning/PlanningError {
+	public abstract fun getAttempt ()I
+	public abstract fun getCause ()Ljava/lang/Throwable;
+	public abstract fun getDetail ()Ljava/lang/String;
+}
+
+public final class planning/PlanningError$LlmFailure : planning/PlanningError {
+	public fun <init> (ILjava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Throwable;
+	public final fun copy (ILjava/lang/String;Ljava/lang/Throwable;)Lplanning/PlanningError$LlmFailure;
+	public static synthetic fun copy$default (Lplanning/PlanningError$LlmFailure;ILjava/lang/String;Ljava/lang/Throwable;ILjava/lang/Object;)Lplanning/PlanningError$LlmFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAttempt ()I
+	public fun getCause ()Ljava/lang/Throwable;
+	public fun getDetail ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class planning/PlanningError$ParseFailure : planning/PlanningError {
+	public fun <init> (ILjava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Throwable;
+	public final fun copy (ILjava/lang/String;Ljava/lang/Throwable;)Lplanning/PlanningError$ParseFailure;
+	public static synthetic fun copy$default (Lplanning/PlanningError$ParseFailure;ILjava/lang/String;Ljava/lang/Throwable;ILjava/lang/Object;)Lplanning/PlanningError$ParseFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAttempt ()I
+	public fun getCause ()Ljava/lang/Throwable;
+	public fun getDetail ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class planning/PlanningPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public final class planning/SpecReader {
+	public static final field INSTANCE Lplanning/SpecReader;
+	public final fun read (Ljava/nio/file/Path;)Ljava/util/List;
+	public final fun toPromptContext (Ljava/util/List;I)Ljava/lang/String;
+	public static synthetic fun toPromptContext$default (Lplanning/SpecReader;Ljava/util/List;IILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class planning/SpecReader$SpecContent {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lplanning/SpecReader$SpecContent;
+	public static synthetic fun copy$default (Lplanning/SpecReader$SpecContent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplanning/SpecReader$SpecContent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFileName ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class planning/StdoutFormatter {
+	public static final field INSTANCE Lplanning/StdoutFormatter;
+	public final fun format (Lcontracts/agent/Plan;)Ljava/lang/String;
+}
+
+public final class planning/ToolCatalog {
+	public static final field INSTANCE Lplanning/ToolCatalog;
+	public final fun description (Ljava/lang/String;)Ljava/lang/String;
+	public final fun toPromptSection ()Ljava/lang/String;
+	public final fun toolNames ()Ljava/util/List;
+}
+
+public final class planning/adapter/ConcretePlannerPortBuildService : planning/adapter/PlannerPortBuildService {
+	public fun <init> ()V
+	public synthetic fun getParameters ()Lorg/gradle/api/services/BuildServiceParameters;
+	public fun getParameters ()Lplanning/adapter/PlannerPortBuildService$EmptyParams;
+}
+
+public final class planning/adapter/KoogIntentionPlannerAdapter : codebase/koog/plannerport/PlannerPort {
+	public fun <init> (Ldev/langchain4j/model/chat/ChatModel;)V
+	public fun plan (Ljava/lang/String;Lcontracts/context/CompositeContext;)Lcodebase/koog/planning/PlanState;
+}
+
+public abstract class planning/adapter/PlannerPortBuildService : org/gradle/api/services/BuildService {
+	public static final field Companion Lplanning/adapter/PlannerPortBuildService$Companion;
+	public static final field SERVICE_NAME Ljava/lang/String;
+	public fun <init> ()V
+	public final fun port ()Lcodebase/koog/plannerport/PlannerPort;
+}
+
+public final class planning/adapter/PlannerPortBuildService$Companion {
+}
+
+public abstract interface class planning/adapter/PlannerPortBuildService$EmptyParams : org/gradle/api/services/BuildServiceParameters {
+}
+
+public final class planning/adapter/PlannerPortRegistry {
+	public static final field INSTANCE Lplanning/adapter/PlannerPortRegistry;
+	public final fun register (Lcodebase/koog/plannerport/PlannerPort;)V
+	public final fun resolve ()Lcodebase/koog/plannerport/PlannerPort;
+}
+
+public final class planning/budget/BudgetAdapter {
+	public static final field INSTANCE Lplanning/budget/BudgetAdapter;
+	public final fun applyRelevanceBudget (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function3;)Lplanning/budget/RelevanceContext;
+	public static synthetic fun applyRelevanceBudget$default (Lplanning/budget/BudgetAdapter;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function3;ILjava/lang/Object;)Lplanning/budget/RelevanceContext;
+}
+
+public final class planning/budget/BudgetWiring {
+	public static final field INSTANCE Lplanning/budget/BudgetWiring;
+	public final fun resolveBudgetedContexts (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function1;)Lplanning/budget/RelevanceContext;
+	public static synthetic fun resolveBudgetedContexts$default (Lplanning/budget/BudgetWiring;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lplanning/budget/RelevanceContext;
+}
+
+public final class planning/budget/RelevanceContext {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lplanning/budget/RelevanceContext;
+	public static synthetic fun copy$default (Lplanning/budget/RelevanceContext;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplanning/budget/RelevanceContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocs ()Ljava/lang/String;
+	public final fun getEager ()Ljava/lang/String;
+	public final fun getGraphify ()Ljava/lang/String;
+	public final fun getRag ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class planning/lifecycle/LifecycleAdapter {
+	public static final field INSTANCE Lplanning/lifecycle/LifecycleAdapter;
+	public final fun toContextReady (Lplanning/PlanningContext;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function3;)Lcontracts/agent/AgentState$ContextReady;
+	public static synthetic fun toContextReady$default (Lplanning/lifecycle/LifecycleAdapter;Lplanning/PlanningContext;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)Lcontracts/agent/AgentState$ContextReady;
+	public final fun toPlanned (Lcontracts/agent/Plan;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function7;)Lcontracts/agent/AgentState$Planned;
+	public static synthetic fun toPlanned$default (Lplanning/lifecycle/LifecycleAdapter;Lcontracts/agent/Plan;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function7;ILjava/lang/Object;)Lcontracts/agent/AgentState$Planned;
+}
+
+public final class planning/llm/PlanningLlmService {
+	public static final field INSTANCE Lplanning/llm/PlanningLlmService;
+	public static final field PROP_AI_PROVIDER Ljava/lang/String;
+	public static final field PROVIDER_OLLAMA Ljava/lang/String;
+	public final fun createOllamaChatModel (Lorg/gradle/api/Project;Ljava/lang/String;)Ldev/langchain4j/model/chat/ChatModel;
+	public final fun getAiProvider (Lorg/gradle/api/Project;)Ljava/lang/String;
+	public final fun registerLlmBuildService (Lorg/gradle/api/Project;)Lorg/gradle/api/provider/Provider;
+	public final fun registerPlannerPort (Lorg/gradle/api/Project;)Lorg/gradle/api/provider/Provider;
+	public final fun resolveModel (Lorg/gradle/api/Project;Ljava/lang/String;Lorg/gradle/api/provider/Provider;)Ldev/langchain4j/model/chat/ChatModel;
+}
+

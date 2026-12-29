@@ -2,8 +2,8 @@ package planning
 
 import java.nio.file.Path
 
-object SpecReader {
-    data class SpecContent(
+public object SpecReader {
+    public data class SpecContent(
         val fileName: String,
         val text: String,
     )
@@ -12,7 +12,7 @@ object SpecReader {
     private const val CHARS_PER_TOKEN = 4 // coarse estimate for Latin/English
     private val MAX_CONTEXT_CHARS = TOKEN_BUDGET * CHARS_PER_TOKEN
 
-    fun read(directory: Path): List<SpecContent> {
+    public fun read(directory: Path): List<SpecContent> {
         val dir = directory.toFile()
         if (!dir.isDirectory) return emptyList()
 
@@ -23,7 +23,7 @@ object SpecReader {
             ?: emptyList()
     }
 
-    fun toPromptContext(
+    public fun toPromptContext(
         specs: List<SpecContent>,
         maxChars: Int = MAX_CONTEXT_CHARS,
     ): String {

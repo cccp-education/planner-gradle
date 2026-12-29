@@ -28,48 +28,48 @@ import planning.llm.PlanningLlmService.resolveModel
  * hub) injecté par Gradle DI, au lieu du legacy [OllamaBridge] standalone.
  */
 @DisableCachingByDefault(because = "LLM output is probabilistic — never cache")
-abstract class DecomposeIntentionTask : DefaultTask() {
+public abstract class DecomposeIntentionTask : DefaultTask() {
     @get:Input
-    abstract val intention: Property<String>
+    public abstract val intention: Property<String>
 
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputDirectory
-    abstract val specsDir: DirectoryProperty
+    public abstract val specsDir: DirectoryProperty
 
     /**
      * PLN-REVIEW-1 — persisted plan directory (`plan.json` + `metadata.json` +
      * `plan.adoc`). The stdout contract remains the primary output.
      */
     @get:OutputDirectory
-    abstract val planOutputDir: DirectoryProperty
+    public abstract val planOutputDir: DirectoryProperty
 
     @get:Input
-    abstract val aiProvider: Property<String>
+    public abstract val aiProvider: Property<String>
 
     @get:ServiceReference
-    abstract val llmService: Property<LlmBuildService>
+    public abstract val llmService: Property<LlmBuildService>
 
     // ── EPIC 3 : canaux multi-canal (optionnels pour compatibilité ascendante) ──
 
     @get:Optional
     @get:Input
-    abstract val eagerContext: Property<String>
+    public abstract val eagerContext: Property<String>
 
     @get:Optional
     @get:Input
-    abstract val ragContext: Property<String>
+    public abstract val ragContext: Property<String>
 
     @get:Optional
     @get:Input
-    abstract val graphifyContext: Property<String>
+    public abstract val graphifyContext: Property<String>
 
     @get:Optional
     @get:Input
-    abstract val docsContext: Property<String>
+    public abstract val docsContext: Property<String>
 
     @TaskAction
-    fun decompose() {
+    public fun decompose() {
         val intent = intention.get()
         val specContents =
             if (specsDir.isPresent) {
