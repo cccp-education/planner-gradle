@@ -115,3 +115,7 @@ Aucune publication/bump/tag.
   lockfile).
 * `compileTestKotlin` VERT sous `allWarningsAsErrors` ; aucun test local exécuté
   (Local = Build, Tests = CI). Preuve = CI du commit poussé.
+
+== Session 097 (2026-12-29) — Release planner-plugin 0.0.3
+
+Aucun test modifié. CI `Test` run `52575959292` verte sur `909e19a` ; gates locales compile/ktlint/validatePlugins/checkKotlinAbi vertes.

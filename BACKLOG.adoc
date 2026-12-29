@@ -4,7 +4,7 @@
 :toc: left
 :sectnums:
 
-_Dernière mise à jour : 2026-12-29 (S-096 — **GBL-030 remédiation CVE** : bump `jackson 2.21.2 → 2.21.10` (racine + plugin), lockfile régénéré, gates statiques VERTS, surface consommateur oui (POM jackson) → candidat release.)
+_Dernière mise à jour : 2026-12-29 (S-097 — **GBL-030 remédiation CVE ✅ TERMINÉE** : `planner-plugin 0.0.3` publié (tag `v0.0.3`, Central `4e92fa93` + Portal, propagation 200) + train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`) ; purge du POM stale `0.0.2` jackson 2.18.2 ; alignement catalogue 0.0.274.)_
 _Dernière mise à jour (antérieure) : 2026-12-29 (S-095 — **CNV-21-4** : adoption de la convention `quality` (explicit API, ABI `api/planner-plugin.api`, lockfiles, warnings-as-errors) ; gates statiques VERTS ; surface consommateur non.)
 _Dernière mise à jour (antérieure) : 2026-10-26 (S-082 — **PLN-REVIEW-2 BLOQUÉ** : tentative de consommation du registre N0 `vibecoding-contracts:0.0.1` → `NoSuchMethodError`, car `codebase-plugin:0.0.17` **embarque** une version plus récente de `contracts.vibecoding.registry.ToolRegistry` (API 4 paramètres) dans son JAR, tandis que le contrat Central 0.0.1 est l'API 2 paramètres. Revert `f4231f5`, baseline verte run `40267950103`. Correctif propre = codebase unshading + publication `vibecoding-contracts 0.0.2` + re-pin planner ; aucun workaround réflexion. `PLN-REVIEW-2` 🔴 BLOQUÉ. S-081 : PLN-REVIEW-1 ✅, CI `40242776506` verte.)_
 _Dernière mise à jour (antérieure) : 2026-10-25 (S-081 — **PLN-REVIEW-1 TERMINÉ** : `PlanPersistence` (`plan.json` + `metadata.json` + `plan.adoc` optionnel), `generatePlan` écrit `build/planner` ou `-PplanOutputDir`, stdout préservé ; 8 UT + 2 FT GradleRunner, CI `40242776506` verte. Hygiène CI JDK 25 + nmcp optionnel. **RENAME-7 déjà livré S-254** (backlog réaligné). `publishToMavenLocal` non exécuté : 0.0.2 déjà Central, split-brain — prochaine release 0.0.3 sur accord.)_
@@ -867,7 +867,7 @@ stale `jackson 2.18.2` (POM `0.0.2`) et la version vulnérable `2.21.2`._
 | US | Description | Pts | Statut
 
 | GBL-030-PLN
-| Bump `jackson` `2.21.2 → 2.21.10` (2 catalogues + lockfile) ; gates statiques VERTS ; release planner + train MEMPHIS à planifier
+| ✅ TERMINÉ (S-097) — bump `jackson` `2.21.2 → 2.21.10` + release `planner-plugin 0.0.3` (Central `4e92fa93` + Portal, tag `v0.0.3`) + train MEMPHIS `0.0.274`
 | 1
 | ✅ TERMINÉ (S-096) — candidat release
 |===

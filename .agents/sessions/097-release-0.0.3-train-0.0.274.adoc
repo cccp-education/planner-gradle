@@ -1,0 +1,34 @@
+= Session 097 — Release `planner-plugin 0.0.3` (GBL-030 Jackson) + train MEMPHIS `0.0.274`
+:session: 097
+:date: 2026-12-29
+:borough: MANHATTAN — planner-gradle (N2)
+:type: release / train / alignement consommateur
+
+== Release `planner-plugin 0.0.3`
+
+* Bump version dans les deux catalogues (`planner 0.0.2 → 0.0.3`), commit `909e19a`.
+* Gates locales VERTS (`compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi`).
+* CI pré-publication **verte** : `Test` run `52575959292` sur `909e19a`.
+* Tag annoté **`v0.0.3`** sur `909e19a` poussé (`git ls-remote` → `975edc0348d6f506d38ab5d13a9861f0a5fd6c64`).
+* **Maven Central** (nmcp AUTOMATIC) : bundle `4e92fa93-f17a-41fa-90a5-d204674ee283` (`education.cccp:planner-plugin:0.0.3` + marker `education.cccp.planner`) ; propagation repo1 **200**. Purge du POM stale `0.0.2` (`jackson 2.18.2`).
+* **Gradle Plugin Portal** : `publishPlugins` **BUILD SUCCESSFUL**.
+
+== Train MEMPHIS `0.0.274` (session MEMPHIS 468)
+
+* `workspaceBump` (`dashboard-plugin 0.0.10→0.0.11`, `planner-plugin 0.0.2→0.0.3`, `workspace-bom 0.0.273→0.0.274`) : commit `708dfc9`, tag `v0.0.274` ; Central BOM+catalogue `0.0.274` (bundle `4d12e4b9-530f-4089-b590-821828c8d18a`), propagation repo1 **200**.
+* Train lock `0.0.274` (commit `5fc45df`) : 29 artefacts, `planner-plugin` `v0.0.3` / ref `909e19a` ; gardes vertes.
+
+== Alignement consommateur / catalogue
+
+* `settings.gradle.kts` racine + `planner-plugin/settings.gradle.kts` : `catalogVersion 0.0.268 → 0.0.274`.
+* `settings-gradle.lockfile` racine + plugin : `workspace-catalog:0.0.274`.
+* Gates locales VERTS (`compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi`, racine `help`).
+
+== Bilan
+
+* Surface consommateur modifiée : **oui (versions POM jackson)** → publiée `0.0.3` et train `0.0.274` exécuté.
+* Zéro secret, zéro Python, aucun test local.
+
+== Rapport
+
+* `.agents/sessions/097-release-0.0.3-train-0.0.274.adoc`.
