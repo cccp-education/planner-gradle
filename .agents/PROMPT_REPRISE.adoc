@@ -1,7 +1,18 @@
 = PROMPT_REPRISE — planner-plugin
-:session: 094
+:session: 095
 :date: 2026-12-29
-:etat: ✅ S-093 — CNV-21-2 : conventions `0.0.32 → 0.0.56` (4 pins) + `jvmArgs` test redondant supprimé ; `compileKotlin` + `validatePlugins` VERTS ; commit `49a5a10` ; aucune publication.
+:etat: ✅ S-094 — CNV-21-4 : settings plugin `build.workspace` (conventions 0.0.57, catalogue 0.0.268) ; compiles + ktlint + validatePlugins VERTS ; aucune publication.
+
+== Session 094 — CNV-21-4 rollout settings plugin `build.workspace`
+
+* `planner-plugin/settings.gradle.kts` factorisé via `workspaceConventions` ;
+  catalogue `ws` `0.0.251 → 0.0.268` ; plugins `education.cccp.build.*` sans
+  version.
+* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
+  VERTS. Aucun bump/publication/tag ; surface consommateur **non**.
+  Rapport `.agents/sessions/094-cnv-21-4-settings-plugin-rollout.adoc`.
+
+== Session 093 — CNV-21-2 : conventions `0.0.32 → 0.0.56` (4 pins) + `jvmArgs` test redondant supprimé ; `compileKotlin` + `validatePlugins` VERTS ; commit `49a5a10` ; aucune publication.
 :epic_actif: aucun (publication/maintenance)
 :epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
 

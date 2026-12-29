@@ -1,5 +1,6 @@
 = INDEX — Planner Gradle
-_Derniere mise a jour_ : 2026-12-29 — Session 093 — CNV-21-2 : conventions `0.0.32 → 0.0.56` (4 pins) + `jvmArgs` test redondant supprimé ; `compileKotlin` + `validatePlugins` VERTS ; commit `49a5a10` ; aucune publication. Rapport `.agents/sessions/093-cnv-21-2-rollout-conventions-0.0.56.adoc`._
+_Derniere mise a jour_ : 2026-12-29 — Session 094 — **CNV-21-4 : settings plugin `build.workspace`** : conventions `0.0.57`, catalogue `0.0.268`, `workspaceConventions`, plugins conventions sans version ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins` VERTS ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/094-cnv-21-4-settings-plugin-rollout.adoc`._
+_Derniere mise a jour (anterieure)_ : 2026-12-29 — Session 093 — CNV-21-2 : conventions `0.0.32 → 0.0.56` (4 pins) + `jvmArgs` test redondant supprimé ; `compileKotlin` + `validatePlugins` VERTS ; commit `49a5a10` ; aucune publication. Rapport `.agents/sessions/093-cnv-21-2-rollout-conventions-0.0.56.adoc`._
 
 :toc:
 

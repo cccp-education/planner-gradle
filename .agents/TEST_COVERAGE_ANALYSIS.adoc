@@ -98,3 +98,7 @@ Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`
 Session de build pur (gouvernance + pins) : aucun test modifié ou ajouté.
 `compileKotlin` + `validatePlugins` VERTS (Local = Build) ; preuve = CI.
 Aucune publication/bump/tag.
+
+== Session 094 — CNV-21-4 rollout settings plugin build.workspace
+
+* Aucun test modifié.
