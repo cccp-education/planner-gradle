@@ -108,3 +108,10 @@ Aucune publication/bump/tag.
 * Aucun test modifié (session de build/qualité : explicit API, ABI, lockfiles).
 * `compileTestKotlin` VERT sous `allWarningsAsErrors` ; aucun test local exécuté
   (Local = Build, Tests = CI).
+
+== Session 096 — GBL-030 bump Jackson `2.21.2 → 2.21.10`
+
+* Aucun test modifié ni ajouté (session de dépendance/build : bump toml +
+  lockfile).
+* `compileTestKotlin` VERT sous `allWarningsAsErrors` ; aucun test local exécuté
+  (Local = Build, Tests = CI). Preuve = CI du commit poussé.

@@ -4,7 +4,8 @@
 :toc: left
 :sectnums:
 
-_Dernière mise à jour : 2026-12-29 (S-095 — **CNV-21-4** : adoption de la convention `quality` (explicit API, ABI `api/planner-plugin.api`, lockfiles, warnings-as-errors) ; gates statiques VERTS ; surface consommateur non.)
+_Dernière mise à jour : 2026-12-29 (S-096 — **GBL-030 remédiation CVE** : bump `jackson 2.21.2 → 2.21.10` (racine + plugin), lockfile régénéré, gates statiques VERTS, surface consommateur oui (POM jackson) → candidat release.)
+_Dernière mise à jour (antérieure) : 2026-12-29 (S-095 — **CNV-21-4** : adoption de la convention `quality` (explicit API, ABI `api/planner-plugin.api`, lockfiles, warnings-as-errors) ; gates statiques VERTS ; surface consommateur non.)
 _Dernière mise à jour (antérieure) : 2026-10-26 (S-082 — **PLN-REVIEW-2 BLOQUÉ** : tentative de consommation du registre N0 `vibecoding-contracts:0.0.1` → `NoSuchMethodError`, car `codebase-plugin:0.0.17` **embarque** une version plus récente de `contracts.vibecoding.registry.ToolRegistry` (API 4 paramètres) dans son JAR, tandis que le contrat Central 0.0.1 est l'API 2 paramètres. Revert `f4231f5`, baseline verte run `40267950103`. Correctif propre = codebase unshading + publication `vibecoding-contracts 0.0.2` + re-pin planner ; aucun workaround réflexion. `PLN-REVIEW-2` 🔴 BLOQUÉ. S-081 : PLN-REVIEW-1 ✅, CI `40242776506` verte.)_
 _Dernière mise à jour (antérieure) : 2026-10-25 (S-081 — **PLN-REVIEW-1 TERMINÉ** : `PlanPersistence` (`plan.json` + `metadata.json` + `plan.adoc` optionnel), `generatePlan` écrit `build/planner` ou `-PplanOutputDir`, stdout préservé ; 8 UT + 2 FT GradleRunner, CI `40242776506` verte. Hygiène CI JDK 25 + nmcp optionnel. **RENAME-7 déjà livré S-254** (backlog réaligné). `publishToMavenLocal` non exécuté : 0.0.2 déjà Central, split-brain — prochaine release 0.0.3 sur accord.)_
 _Dernière mise à jour (antérieure) : 2026-09-10 (S-079 — **SVO-3 TERMINÉ** cross-borough : domaine `planning.adapter` — `KoogIntentionPlannerAdapter` implémente le port N1 `PlannerPort` + `PlannerPortBuildService`/`PlannerPortRegistry` (nom canonique `plannerPortService`) + `registerPlannerPort` wiring PlanningPlugin. 9 unit TDD, test global 153 0 FAIL, publishToMavenLocal VERT. Antérieur : S-215 globale — cadrage EPIC RENAME Vague 3 : RENAME-7 planner 2 pts.)_
@@ -855,3 +856,21 @@ Cadrage : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`._
 | ✅ TERMINÉ (S-095)
 |===
 * [x] Adopter convention `quality` (explicit API, ABI, locking) — ✅ S-095.
+
+== Session 096 — GBL-030 remédiation CVE (bump Jackson) — 2026-12-29
+
+_Remédiation CVE du triage GBL-030 (MEMPHIS S-464) : purger la version publiée
+stale `jackson 2.18.2` (POM `0.0.2`) et la version vulnérable `2.21.2`._
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+
+| GBL-030-PLN
+| Bump `jackson` `2.21.2 → 2.21.10` (2 catalogues + lockfile) ; gates statiques VERTS ; release planner + train MEMPHIS à planifier
+| 1
+| ✅ TERMINÉ (S-096) — candidat release
+|===
+* [x] Bump `jackson 2.21.2 → 2.21.10` + lockfile — ✅ S-096.
+* [ ] Release `planner-plugin` + train MEMPHIS (purge POM `0.0.2` / `2.21.2`) — 🟡 sur demande pilote.
+* [ ] MEMPHIS : retrait IDs Jackson de `release/cve-allowlist.txt` + `failOn=any` — 🟡 sur demande pilote.

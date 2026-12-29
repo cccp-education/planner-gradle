@@ -1,7 +1,22 @@
 = PROMPT_REPRISE — planner-plugin
-:session: 096
+:session: 097
 :date: 2026-12-29
-:etat: ✅ S-095 — CNV-21-4 : convention `quality` adoptée (explicit API, ABI, lockfiles) ; gates statiques VERTS ; aucune publication.
+:etat: ✅ S-096 — GBL-030 : bump `jackson 2.21.2 → 2.21.10` (2 catalogues + lockfile) ; gates statiques VERTS ; aucune release/tag/publication.
+
+== Session 096 — GBL-030 : remédiation CVE — bump Jackson `2.21.2` → `2.21.10`
+
+* `jackson = "2.21.2" → "2.21.10"` dans `gradle/libs.versions.toml` (racine)
+  et `planner-plugin/gradle/libs.versions.toml`.
+* `./gradlew dependencies --write-locks` (depuis `planner-plugin`) :
+  `planner-plugin/gradle.lockfile` régénéré (`jackson 2.22.1` par constraints
+  BOM, plus aucun `2.21.2`/`2.18.x`) + `planner-plugin/settings-gradle.lockfile`
+  créé (catalogue `workspace-catalog:0.0.268`).
+* Gates : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi` VERTS (Local = Build, aucun test local).
+* Surface consommateur modifiée ? **oui (POM jackson) → candidat release**.
+* Rapport `.agents/sessions/096-gbl-030-cve-bump-jackson.adoc`.
+* Prochaine étape : release `planner-plugin` + train MEMPHIS → retrait des IDs
+  Jackson de `release/cve-allowlist.txt` + `failOn=any`.
 
 == Session 095 — CNV-21-4 : adoption de la convention `quality`
 

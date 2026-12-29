@@ -38,3 +38,16 @@
 
 === Prochaine session
 * Maintenance sur demande pilote.
+
+== Session 096 — 2026-12-29 — GBL-030 remédiation CVE : bump Jackson `2.21.2 → 2.21.10`
+
+=== Fait
+* `jackson = "2.21.2" → "2.21.10"` dans les 2 `libs.versions.toml` (racine + `planner-plugin`).
+* `planner-plugin/gradle.lockfile` régénéré (`jackson 2.22.1` par constraints BOM,
+  plus aucun `2.21.2`/`2.18.x`) + `planner-plugin/settings-gradle.lockfile` créé.
+* Gates : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi` VERTS ; aucun bump/tag/publication.
+
+=== Prochaine session
+* Release `planner-plugin` + train MEMPHIS (purge POM publié `0.0.2` jackson
+  `2.18.2` et `2.21.2`) ; retrait allowlist Jackson + `failOn=any` (GBL-030).
