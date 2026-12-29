@@ -53,4 +53,6 @@ et `bureau-gradle` (S-009) : `allWarningsAsErrors`, explicit API strict sur
 
 == Preuve CI
 
-* (à compléter après le run manuel `test.yml` sur `cccp-education/planner`)
+* `gh workflow run test.yml --repo cccp-education/planner-gradle -f note="CNV-21-4 quality convention adoption (explicit API, ABI, locking)"`
+  → run `52469008653` **verte** (`Build & Test` 2m29s, commit `4b34368`).
+  Note : le dépôt GitHub réel est `cccp-education/planner-gradle` (pas `planner`).

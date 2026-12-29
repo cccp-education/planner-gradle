@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — planner-gradle (Session 095 terminée — CNV-21-4 qualité)
 :session: 096
 :date: 2026-12-29
-:etat: ✅ S-095 — CNV-21-4 : convention `quality` adoptée (explicit API, ABI, lockfiles) ; gates statiques VERTS ; CI manuelle en attente/verte ; aucune publication.
+:etat: ✅ S-095 — CNV-21-4 : convention `quality` adoptée (explicit API, ABI, lockfiles) ; gates statiques VERTS ; CI manuelle verte (run `52469008653`) ; aucune publication.
 
 == Session 095 — CNV-21-4 : adoption de la convention `quality`
 
