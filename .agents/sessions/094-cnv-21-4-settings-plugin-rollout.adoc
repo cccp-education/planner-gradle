@@ -23,3 +23,13 @@
   racine migré aussi vers `education.cccp.build.workspace` (0.0.57, catalogue
   0.268) ; `:planner-plugin:compileKotlin` + `:planner-plugin:validatePlugins`
   VERTS depuis la racine.
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/planner-gradle` → run `52454035726`
+  **verte** (commit `7adcd0c`, après migration du `settings.gradle.kts` racine).
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/planner-gradle` → run `52454035726`
+  **verte** (commit `7adcd0c`, après migration du `settings.gradle.kts` racine).
