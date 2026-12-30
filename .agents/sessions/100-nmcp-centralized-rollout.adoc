@@ -73,3 +73,9 @@ inchangée). Aucun bump, aucun tag, aucun commit/push, aucune publication.
   `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
   `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
 * `.agents/sessions/100-nmcp-centralized-rollout.adoc` (nouveau)
+
+== CI manuelle
+
+* `gh workflow run test.yml --repo cccp-education/planner-gradle -f note="S-100 nmcp centralized rollout"`
+  → run **`52759167025`** **success** (commit `24d2336`, jobs `Build & Test`
+  et `Smoke (deliverable plan.json)` VERT).
