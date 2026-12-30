@@ -31,3 +31,34 @@ jobs:
       # builds and tests the planner plugin.
       - name: Build and test
         run: ci/run.sh test
+
+  # GBL-019 US-6 — the deliverable smoke: a truncated/dirty LLM fixture is
+  # repaired by the production planner, plan.json is persisted, reloaded and one
+  # of its Gradle tasks is executed in a real offline Gradle build (TestKit).
+  # No external binary, no network, no LLM. Deliberately kept out of `check`.
+  smoke:
+    name: Smoke (deliverable plan.json)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Deliverable smoke (smokeTest)
+        run: ci/run.sh smoke
+        env:
+          CI: "true"
+
+      - name: Upload smoke report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-report
+          path: planner-plugin/build/smoke/

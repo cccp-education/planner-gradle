@@ -1,4 +1,5 @@
 = INDEX — Planner Gradle
+_Derniere mise a jour_ : 2026-12-30 — Session 098 — **GBL-019 US-6 rollout smoke** : convention `education.cccp.build.smoke` + `smoke { deliverable = "plan" }`, fixtures sales (LLM tronqué + tâche aux defaults manquants), `PlannerSmokeTest` `@Tag("smoke")` (LLM factice, retry, persistence, relecture, **exécution réelle** du `plan.json` via TestKit offline), `verifySmokeCoverage` câblé à `check`, `smokeTest` exclu de `check`, `ci/run.sh smoke` + job CI `Smoke (deliverable plan.json)` ; lockfile régénéré (configs `functionalTest*`, versions inchangées) ; gates locales VERTS ; zéro bump/publication/commit ; surface consommateur non. Rapport `.agents/sessions/098-gbl-019-us6-smoke-planner.adoc`._
 _Derniere mise a jour_ : 2026-12-29 — Session 097 — **Release `planner-plugin 0.0.3` + train MEMPHIS `0.0.274`** : bump `planner 0.0.3` (`909e19a`), CI `52575959292` verte, tag `v0.0.3`, Central `4e92fa93` + Portal, propagation 200 ; train `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`) ; alignement catalogue 0.0.274 / lockfiles ; gates VERTS. Rapport `.agents/sessions/097-release-0.0.3-train-0.0.274.adoc`._
 _Derniere mise a jour (anterieure)_ : 2026-12-29 — Session 096 — **GBL-030 remédiation CVE** : `jackson 2.21.2 → 2.21.10` (2 catalogues + `planner-plugin/gradle.lockfile` régénéré, `jackson 2.22.1` résolu, plus aucun `2.21.2`/`2.18.x`) ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins`/`checkKotlinAbi` VERTS ; surface consommateur **oui (POM jackson) → candidat release** ; aucun bump/tag/publication. Rapport `.agents/sessions/096-gbl-030-cve-bump-jackson.adoc`._
 _Derniere mise a jour (anterieure)_ : 2026-12-29 — Session 095 — **CNV-21-4 : convention `quality`** : explicit API (82 déclarations `public` + 9 types), warnings-as-errors, ABI `api/planner-plugin.api`, lockfiles ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins`/`checkKotlinAbi` VERTS ; CI manuelle verte `52469008653` ; surface consommateur **non**. Rapport `.agents/sessions/095-cnv-21-4-quality-adoption.adoc`._
@@ -22,9 +23,11 @@ _Session terminee_ : 091 — Re-pin catalogue/BOM 0.0.250, rapport `.agents/sess
 _Session terminee_ : 085 — GBL-013 vague 2, rapport `.agents/sessions/085-gbl-013-wave2.adoc`.
 _Session terminee_ : 084 — CNV-17 JitPack canal unique, rapport `.agents/sessions/084-cnv-17-jitpack-channel.adoc`.
 _Sessions precedent_ : 083/082/081/080/079/078/077/076/075/074/073/072/071/070/069/068/067/066/065/064/063/062/061/060/059/058/057/056/053/052/051/050/049/048/019/011/010/009/008/007/006/005 ✅
+_Session terminee_ : 098 — GBL-019 US-6 smoke de livrable planner (code livré, preuve CI attendue), rapport `.agents/sessions/098-gbl-019-us6-smoke-planner.adoc`.
+_Session terminee_ : 097 — release `planner-plugin 0.0.3` + train MEMPHIS `0.0.274`, rapport `.agents/sessions/097-release-0.0.3-train-0.0.274.adoc`.
 _Session terminee_ : 096 — GBL-030 bump Jackson `2.21.2 → 2.21.10` (candidat release), rapport `.agents/sessions/096-gbl-030-cve-bump-jackson.adoc`.
 _Session terminee_ : 095 — CNV-21-4 convention `quality` (explicit API, ABI, locking), rapport `.agents/sessions/095-cnv-21-4-quality-adoption.adoc`.
-_Prochaine session_ : 097 — sur demande pilote : release planner + train MEMPHIS (GBL-030), maintenance.
+_Prochaine session_ : 099 — preuve CI manuelle `Smoke (deliverable plan.json)`, puis demande pilote.
 
 '''
 == REGLES ABSOLUES

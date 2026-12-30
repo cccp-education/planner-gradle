@@ -1,0 +1,98 @@
+= Session 098 — GBL-019 US-6 : smoke de livrable `planner` (rollout)
+:session: 098
+:date: 2026-12-30
+:borough: Manhattan — planner-gradle (N2)
+:type: rollout smoke GBL-019 (US-6)
+:statut: ✅ TERMINÉ (code livré ; preuve d'exécution = CI du push)
+
+== Mission
+
+Exécuter le rollout **GBL-019 US-6** pour `planner` : un smoke de livrable
+conforme à la convention N0 `education.cccp.build.smoke`, exclu de `check`,
+prouvant qu'un `plan.json` est **exécutable** (le trou connu : plan produit mais
+jamais exécuté).
+
+== Livré
+
+. `planner-plugin/build.gradle.kts` : `id("education.cccp.build.smoke")` ;
+   `functionalTestImplementation` reçoit la sortie `main` (smoke in-process) ;
+   `smoke { deliverable = "plan" }` (active `verifySmokeCoverage` câblée à
+   `check`) ; `functionalTest` `failOnNoDiscoveredTests = false` (seul test
+   porteur du tag smoke, exclu de `functionalTest`).
+. `src/functionalTest/resources/smoke/plan-response-malformed.json` — fixture
+   **sale** : réponse LLM tronquée en plein objet JSON (défaut n°1).
+. `src/functionalTest/resources/smoke/plan-response.json` — fixture **sale** :
+   plan valide dont la première tâche omet `toolType`, `expectedOutput`,
+   `maxRetries` (défaut n°2) et contient une tâche GRADLE réellement exécutable
+   (`./gradlew smokeProbe`).
+. `src/functionalTest/kotlin/planning/smoke/PlannerSmokeTest.kt` — `@Tag("smoke")`.
+   LLM factice déterministe (`ScriptedChatModel`, 2 réponses, zéro réseau) ;
+   rejoue la **production** : `IntentionPlanner.plan` (retry sur JSON tronqué,
+   defaults `LLMTask.toTask`), `PlanPersistence.write` (`plan.json`,
+   `metadata.json`, `plan.adoc`), `StdoutFormatter.format`. Relit `plan.json`
+   via `PlanPersistence.read`, vérifie le schéma Jackson, les tâches non vides,
+   les defaults réparés, les toolTypes préservés, l'ordre EPIC→US→TASK et
+   l'ordre stdout `[PLAN] [EPIC] [US] [TASK]`. **Exécute réellement** la tâche
+   Gradle du `plan.json` relu dans un projet consommateur jetable via Gradle
+   TestKit (`--offline`, zéro réseau), vérifie `TaskOutcome.SUCCESS`, la présence
+   de `expectedOutput` et l'artefact produit (`build/smoke-probe.txt`).
+   Checks TSV : `retry-recovered-dirty-llm`, `plan-files-written`,
+   `plan-schema-valid`, `plan-tasks-non-empty`, `plan-defaults-repaired`,
+   `plan-tool-types-preserved`, `plan-order-preserved`, `plan-task-executed`
+   (+ `smoke-harness` en échec). Fichier de checks écrit dans `finally`.
+. `planner-plugin/gradle.lockfile` régénéré (`./gradlew dependencies
+   --write-locks` depuis `planner-plugin`) : seules les configurations
+   `functionalTest*` sont ajoutées, versions inchangées.
+. `ci/run.sh smoke` (`:planner-plugin:smokeTest`) + job CI **`Smoke (deliverable
+   plan.json)`** dans `.github/workflows/test.yml` (workflow manuel
+   `workflow_dispatch`, rapport `planner-plugin/build/smoke/` uploadé même en
+   échec).
+
+== Propriétés d'usage vérifiées
+
+* Schéma `plan.json` valide et relisible (`PlanPersistence.read` round-trip).
+* N tâches non vides (3), hiérarchie et ordre EPIC→US→TASK respectés + ordre
+  stdout.
+* Défauts du domaine réparés : retry LLM sur réponse tronquée
+  (`invokeCount == 2`), defaults `GRADLE` / `BUILD SUCCESSFUL` / `3`.
+* ToolTypes non-GRADLE préservés (`EDIT_FILE`, `EXEC_SHELL`, targets).
+* **Exécution réelle** d'une tâche du `plan.json` persisté (TestKit offline) :
+  `SUCCESS`, `expectedOutput` présent dans la sortie, artefact attendu écrit.
+
+== Gates locales (Local = Build, aucun test local)
+
+* `:planner-plugin:compileKotlin` / `compileTestKotlin` /
+  `compileFunctionalTestKotlin` VERTS.
+* `:planner-plugin:validatePlugins` / `assemble` / `ktlintCheck` /
+  `verifySmokeCoverage` / `checkKotlinAbi` VERTS.
+* `:planner-plugin:check --dry-run` : `smokeTest` **absent** de `check`
+  (`functionalTest` + `verifySmokeCoverage` seulement).
+* `dependencies --configuration functionalTestRuntimeClasspath` VERT.
+* `bash -n ci/run.sh`, YAML `test.yml` valides.
+* Aucun `test`/`functionalTest`/`cucumberTest`/`check`/`smokeTest` exécuté.
+* Zéro bump/tag/commit/publication ; zéro secret ; zéro Python.
+
+== Limites / prérequis CI
+
+* La preuve d'exécution `smokeTest` + `report.json` (`versions{lockSha, plugin}`)
+  reste à obtenir par **CI manuelle** (`gh workflow run test.yml --repo
+  cccp-education/planner-gradle`), job `Smoke (deliverable plan.json)`.
+* Le plan planner n'a pas de DAG d'exécution au-delà de la hiérarchie
+  EPIC→US→TASK : l'« ordre/DAG exécuté » porte sur cet ordre hiérarchique et
+  sur l'exécution réelle de la tâche GRADLE du plan.
+* TestKit consomme la distribution Gradle locale (cache wrapper/container) ;
+  `--offline` empêche toute résolution réseau.
+* Surface consommateur modifiée ? **non** (aucun changement de `main`/POM).
+
+== Fichiers
+
+* `planner-plugin/build.gradle.kts`
+* `planner-plugin/gradle.lockfile`
+* `planner-plugin/src/functionalTest/kotlin/planning/smoke/PlannerSmokeTest.kt` (nouveau)
+* `planner-plugin/src/functionalTest/resources/smoke/plan-response-malformed.json` (nouveau)
+* `planner-plugin/src/functionalTest/resources/smoke/plan-response.json` (nouveau)
+* `ci/run.sh`
+* `.github/workflows/test.yml`
+* `BACKLOG.adoc`, `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+  `.agents/PROMPT_REPRISE.adoc`, `.agents/SESSIONS_HISTORY.adoc`
+* `.agents/sessions/098-gbl-019-us6-smoke-planner.adoc` (nouveau)

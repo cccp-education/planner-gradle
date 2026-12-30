@@ -1,0 +1,42 @@
+{
+  "title": "Deliverable smoke plan",
+  "epics": [
+    {
+      "name": "SMOKE-0",
+      "description": "Prove the persisted plan is executable",
+      "points": 3,
+      "userStories": [
+        {
+          "description": "Run the generated plan probe",
+          "tasks": [
+            {
+              "description": "Run the smoke probe task",
+              "gradleTask": "./gradlew smokeProbe"
+            },
+            {
+              "description": "Write the plan marker file",
+              "gradleTask": "",
+              "toolType": "EDIT_FILE",
+              "target": "build/plan-marker.txt"
+            }
+          ]
+        },
+        {
+          "description": "Keep the shell tool contract",
+          "tasks": [
+            {
+              "description": "Inspect the probe result",
+              "gradleTask": "",
+              "toolType": "EXEC_SHELL",
+              "target": "cat build/smoke-probe.txt",
+              "expectedOutput": "SMOKE_PROBE_OK",
+              "maxRetries": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalPoints": 3,
+  "estimatedSessions": "1"
+}

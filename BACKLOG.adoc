@@ -874,3 +874,20 @@ stale `jackson 2.18.2` (POM `0.0.2`) et la version vulnérable `2.21.2`._
 * [x] Bump `jackson 2.21.2 → 2.21.10` + lockfile — ✅ S-096.
 * [ ] Release `planner-plugin` + train MEMPHIS (purge POM `0.0.2` / `2.21.2`) — 🟡 sur demande pilote.
 * [ ] MEMPHIS : retrait IDs Jackson de `release/cve-allowlist.txt` + `failOn=any` — 🟡 sur demande pilote.
+
+== Session 098 — GBL-019 US-6 (smoke de livrable planner) — 2026-12-30
+
+_Rollout GBL-019 US-6 : le `plan.json` produit par `planner` doit être
+**exécutable**, pas seulement généré._
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+
+| GBL-019-6-PLN
+| Smoke de livrable planner : convention `education.cccp.build.smoke` (`smokeTest` hors `check`), fixtures sales (LLM tronqué + tâche aux defaults manquants), LLM factice déterministe, persistence/relecture `plan.json` et **exécution réelle** d'une tâche Gradle du plan (TestKit offline), `verifySmokeCoverage`, `ci/run.sh smoke` + job CI manuel
+| 5
+| ✅ TERMINÉ (S-098) — code livré ; preuve CI = job `Smoke (deliverable plan.json)`
+|===
+* [x] Implémenter le smoke de livrable planner (LLM factice, fixture sale, exécution réelle du plan, report.json, garde couverture, CI) — ✅ S-098.
+* [ ] Preuve CI manuelle `gh workflow run test.yml --repo cccp-education/planner-gradle` (job `Smoke (deliverable plan.json)`) — 🟡 prérequis pilote.

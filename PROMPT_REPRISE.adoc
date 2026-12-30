@@ -1,33 +1,47 @@
-= PROMPT_REPRISE — planner-gradle (Session 097 terminée — release 0.0.3 + train 0.0.274)
-:session: 098
-:date: 2026-12-29
-:etat: ✅ S-097 — release `planner-plugin 0.0.3` (GBL-030 Jackson) + train MEMPHIS `0.0.274`
-:epic_suivant: prochain batch GBL-030 (capsule/hyperframes/bakery/plantuml/slider/codex) ou demande pilote
+= PROMPT_REPRISE — planner-gradle (Session 098 terminée — GBL-019 US-6 smoke)
+:session: 099
+:date: 2026-12-30
+:etat: ✅ S-098 — GBL-019 US-6 smoke de livrable planner (code livré, preuve = CI)
+:epic_suivant: preuve CI manuelle `Smoke (deliverable plan.json)` puis demande pilote
 
-== Session 097 — Release planner-plugin 0.0.3 + train 0.0.274
+== Session 098 — GBL-019 US-6 smoke de livrable planner
 
-* Bump `planner 0.0.2 → 0.0.3` (racine + plugin), commit `909e19a`, CI `52575959292` verte.
-* Tag `v0.0.3` (`975edc03`) ; Central bundle `4e92fa93-f17a-41fa-90a5-d204674ee283` (AUTOMATIC) + Portal `publishPlugins` ; propagation 200.
-* Train MEMPHIS `0.0.274` (session 468) : BOM/catalogue `4d12e4b9`, tag `v0.0.274`, lock `5fc45df`.
-* Alignement : `catalogVersion 0.0.274` (racine + plugin), `settings-gradle.lockfile` ; gates VERTS.
-* Rapport `.agents/sessions/097-release-0.0.3-train-0.0.274.adoc`.
+* Convention N0 `education.cccp.build.smoke` appliquée dans `planner-plugin` ;
+  `smoke { deliverable = "plan" }` (`verifySmokeCoverage` câblé à `check`) ;
+  `smokeTest` **exclu de `check`** (vérifié `check --dry-run`).
+* Fixtures versionnées : `smoke/plan-response-malformed.json` (LLM tronqué) +
+  `smoke/plan-response.json` (tâche sans `toolType`/`expectedOutput`/`maxRetries`,
+  tâche GRADLE `./gradlew smokeProbe`).
+* `PlannerSmokeTest` (`@Tag("smoke")`) : LLM factice déterministe (2 réponses,
+  zéro réseau), retry production, persistence `plan.json`/`metadata.json`/
+  `plan.adoc`, relecture, schéma, tâches non vides, defaults réparés, toolTypes
+  préservés, ordre EPIC→US→TASK + stdout, **exécution réelle de la tâche Gradle
+  du plan relu** via TestKit offline (`outcome=SUCCESS`, `expectedOutput`,
+  artefact `build/smoke-probe.txt`). Checks TSV → `writeSmokeReport` →
+  `build/smoke/report.json` (`versions{lockSha, plugin}` en CI).
+* `ci/run.sh smoke` (`:planner-plugin:smokeTest`) + job CI `Smoke (deliverable
+  plan.json)` dans `test.yml` (workflow manuel, rapport uploadé).
+* `planner-plugin/gradle.lockfile` régénéré : configurations `functionalTest*`
+  ajoutées, versions inchangées.
+* Gates locales : compileKotlin / compileTestKotlin / compileFunctionalTestKotlin,
+  validatePlugins, assemble, ktlintCheck, verifySmokeCoverage, checkKotlinAbi
+  VERTS ; aucun test local ; zéro bump/tag/commit/publication ; surface
+  consommateur **non**.
+* Rapport `.agents/sessions/098-gbl-019-us6-smoke-planner.adoc`.
 
-== Session 096 — GBL-030 : remédiation CVE Jackson (acquis)
+== Preuve attendue (prérequis CI)
 
-* `jackson = "2.21.2" → "2.21.10"` dans `gradle/libs.versions.toml` (racine)
-  et `planner-plugin/gradle/libs.versions.toml`.
-* `./gradlew dependencies --write-locks` (depuis `planner-plugin`) :
-  `planner-plugin/gradle.lockfile` régénéré (`jackson 2.22.1` par constraints
-  BOM, plus aucun `2.21.2`/`2.18.x`) + `planner-plugin/settings-gradle.lockfile`
-  créé (catalogue `workspace-catalog:0.0.268`).
-* Gates : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`,
-  `checkKotlinAbi` VERTS (Local = Build, aucun test local).
-* Surface consommateur modifiée ? **oui (POM jackson 2.21.10) → candidat release**.
-* Rapport `.agents/sessions/096-gbl-030-cve-bump-jackson.adoc`.
+* Lancer la CI manuelle :
+  `gh workflow run test.yml --repo cccp-education/planner-gradle -f note="GBL-019 US-6 smoke planner"`
+* Vérifier le job `Smoke (deliverable plan.json)` vert + artefact `smoke-report`
+  (`planner-plugin/build/smoke/report.json`, `verdict=PASS`, `artifact=plan`,
+  `versions.plugin=planner-plugin`, `versions.pluginVersion=0.0.3`,
+  `versions.lockSha=<GITHUB_SHA>`).
 
 == Rappels
 
-* Local = Build, Tests = CI : compiler uniquement, jamais `test`/`check`.
+* Local = Build, Tests = CI : compiler uniquement, jamais `test`/`functionalTest`/
+  `cucumberTest`/`check`/`smokeTest`.
 * Zéro Python ; English only code/tests/features (gouvernance `.adoc` FR).
 * Commit/push autorisés ; indexer explicitement les fichiers (jamais `git add -A`).
 * Canal : défaut `central` ; JitPack désactivé (opt-in `-Pchannel=jitpack`).
@@ -35,23 +49,15 @@
 
 == État du code (sortie de session)
 
-* Version locale `0.0.2` (publiée Central + Portal ; POM stale `jackson 2.18.2`).
+* Version locale `0.0.3` (publiée Central + Portal ; train MEMPHIS `0.0.274`).
 * `jackson = 2.21.10` (dev) ; lock résolu `jackson 2.22.1` via BOM.
-* `codebase = 0.0.18`, `koog = 1.3.0` (catalogue plugin), catalogue ws `0.0.268`.
+* `codebase = 0.0.18`, `koog = 1.3.0` (catalogue plugin), catalogue ws `0.0.274`.
 * `PlannerExtension` : `aiProvider`, `intention`, `specsDir`, `planOutputDir`.
 * `generatePlan` : stdout + `plan.json`/`metadata.json`/`plan.adoc`.
-* Working tree propre après commit ; CI manuelle au dernier run vert
-  (`52469008653`, `4b34368`, S-095).
-
-== Mission session 097 — sur demande pilote
-
-. **Release `planner-plugin`** (bump `0.0.2 → 0.0.3` si décidé) + train MEMPHIS
-   → purge du POM publié `0.0.2` (`jackson 2.18.2`) et de `2.21.2`.
-. **MEMPHIS GBL-030** : retirer les IDs Jackson de `release/cve-allowlist.txt`,
-   activer `-Pworkspace.cve.failOn=any`.
-. **PLN-DEP-ALIGN US-3** (publication) / **PLN-REVIEW-2** 🔴 bloqué
-   cross-borough (codebase unshading + contracts 0.0.2).
-. Maintenance : PLN-REVIEW-3/4/5/6, koog racine `0.8.0 → 1.3.0`.
+* `smokeTest` / `writeSmokeReport` / `verifySmokeCoverage` / `smoke` disponibles ;
+  `functionalTest` ne contient que le smoke tagué (exclu de `functionalTest`),
+  `failOnNoDiscoveredTests = false`.
+* Working tree : modifications S-098 non commitées (aucun commit/push demandé).
 
 == Pièges
 
@@ -59,3 +65,5 @@
   du shade, jamais par réflexion.
 * Le build `planner-plugin` est autonome : lancer `./gradlew` depuis
   `planner-plugin/` (le lockfile porte `:dependencies`, plus `:planner-plugin:`).
+* Ajouter une source set conventionnée (`functionalTest`) exige de régénérer
+  `planner-plugin/gradle.lockfile` (`./gradlew dependencies --write-locks`).

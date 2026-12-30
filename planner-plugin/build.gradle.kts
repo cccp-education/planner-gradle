@@ -5,6 +5,8 @@ plugins {
     id("education.cccp.build.publishing")
     id("education.cccp.build.cucumber")
     id("education.cccp.build.lint")
+    // GBL-019 US-6 — deliverable smoke (executable plan.json, @Tag("smoke"), never in check).
+    id("education.cccp.build.smoke")
     // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
     id("education.cccp.build.quality")
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
@@ -104,6 +106,29 @@ gradlePlugin {
             tags.set(listOf("planning", "llm", "langchain4j", "agile", "backlog"))
         }
     }
+}
+
+// GBL-019 US-6 — the deliverable smoke drives the production planning domain
+// in-process (IntentionPlanner, PlanPersistence, StdoutFormatter), so the
+// functional test classpath needs the plugin's own classes (same seam the
+// document, capsule and codex pilots use).
+configurations.named("functionalTestImplementation") {
+    dependencies.add(project.dependencies.create(project.files(sourceSets.main.get().output)))
+}
+
+// GBL-019 US-6 — the deliverable is a *usable, executable* plan.json, proven by
+// the @Tag("smoke") PlannerSmokeTest. Declaring the deliverable enables
+// verifySmokeCoverage (wired to check): the declaration can never outlive its
+// proof.
+smoke {
+    deliverable = "plan"
+}
+
+// GBL-019 US-6 — `functionalTest` currently carries only the @Tag("smoke") test,
+// which the smoke convention excludes from `functionalTest`; keep the filtered
+// empty run from failing `check` on Gradle's no-discovered-tests rule.
+tasks.withType<Test>().matching { it.name == "functionalTest" }.configureEach {
+    failOnNoDiscoveredTests = false
 }
 
 publishingConventions {
