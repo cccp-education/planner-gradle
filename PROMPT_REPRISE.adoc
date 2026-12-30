@@ -22,8 +22,9 @@
   `checkKotlinAbi` (`--no-daemon --console=plain`, BUILD SUCCESSFUL).
 * Surface consommateur : **non** (build/publication hygiene, aucune API).
   Aucun bump (locale `0.0.3`), aucun tag/publication/commit.
+* CI manuelle `test.yml` run **`52729697143`** **success** (commit `661a5e0`,
+  jobs `Build & Test` et `Smoke (deliverable plan.json)` VERT).
 * Rapport `.agents/sessions/099-cleanup-publication-sonatype.adoc`.
-* Working tree : modifications S-099 non commitées (aucun commit/push demandé).
 
 == Preuve attendue (prérequis CI)
 
