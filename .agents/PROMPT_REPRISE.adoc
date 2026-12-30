@@ -1,4 +1,10 @@
-= PROMPT_REPRISE — planner-plugin
+/home/cheroliv/workspace/foundry/public/planner-gradle/PROMPT_REPRISE.adoc
+
+== Session 101 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
+* `verifyWorkspaceBomPin` (`-PverifyWorkspaceBomPin.enabled=true`) → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS. Aucun bump/publication/tag, aucun test local.
+* Rapport `.agents/sessions/101-pins-bom-5-rollout.adoc`.
 :session: 101
 :date: 2026-12-30
 :etat: ✅ S-100 — CNV-25 vague B : centralisation nmcp Central Portal (settings 0.0.61, lock realigné BOM 0.0.278)

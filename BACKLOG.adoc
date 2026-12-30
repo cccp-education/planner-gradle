@@ -920,3 +920,9 @@ release/bump/tag/publication/commit.
 * [x] Centralisation `nmcpSettings` (retrait du bloc local, convention settings `0.0.61`) — ✅ S-100 (vague B).
 * [ ] Re-pin catalogue `workspaceConventions.catalogVersion` (`0.0.274`) — 🟡 CONSERVÉ (hors périmètre rollout centralisation ; re-pin sur demande pilote).
 * [ ] Logique de canal `-Pchannel` / `jitpackCatalogVersion` / `jitpackConventionsVersion` / commentaire `ci/run.sh` — 🟡 CONSERVÉE (canal `jitpack` désactivé par défaut central).
+
+== PINS-BOM-5 (S-101, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
