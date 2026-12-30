@@ -61,7 +61,9 @@ release.
 
 == CI
 
-CI manuelle `test.yml` (`cccp-education/planner-gradle`) : à déclencher.
+CI manuelle `test.yml` (`cccp-education/planner-gradle`, commit `c50e780`) : run
+`52856194805` **success** — jobs `Build & Test` (2m23s) et
+`Smoke (deliverable plan.json)` (1m29s) VERTS.
 
 == Portée workspace
 
