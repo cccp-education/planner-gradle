@@ -1,47 +1,41 @@
-= PROMPT_REPRISE — planner-gradle (Session 098 terminée — GBL-019 US-6 smoke)
-:session: 099
+= PROMPT_REPRISE — planner-gradle (Session 099 terminée — cleanup publication Sonatype)
+:session: 100
 :date: 2026-12-30
-:etat: ✅ S-098 — GBL-019 US-6 smoke de livrable planner (code livré, preuve = CI)
-:epic_suivant: preuve CI manuelle `Smoke (deliverable plan.json)` puis demande pilote
+:etat: ✅ S-099 — EPIC transverse nettoyage publication (vague A) : cleanup source ciblé, sans release/bump/tag/commit
+:epic_suivant: reliquats vague A (nmcp différé) ou preuve CI manuelle du smoke S-098, sur demande pilote
 
-== Session 098 — GBL-019 US-6 smoke de livrable planner
+== Session 099 — EPIC transverse « refactor pins BOM + adhérences Sonatype », lot nettoyage publication, vague A
 
-* Convention N0 `education.cccp.build.smoke` appliquée dans `planner-plugin` ;
-  `smoke { deliverable = "plan" }` (`verifySmokeCoverage` câblé à `check`) ;
-  `smokeTest` **exclu de `check`** (vérifié `check --dry-run`).
-* Fixtures versionnées : `smoke/plan-response-malformed.json` (LLM tronqué) +
-  `smoke/plan-response.json` (tâche sans `toolType`/`expectedOutput`/`maxRetries`,
-  tâche GRADLE `./gradlew smokeProbe`).
-* `PlannerSmokeTest` (`@Tag("smoke")`) : LLM factice déterministe (2 réponses,
-  zéro réseau), retry production, persistence `plan.json`/`metadata.json`/
-  `plan.adoc`, relecture, schéma, tâches non vides, defaults réparés, toolTypes
-  préservés, ordre EPIC→US→TASK + stdout, **exécution réelle de la tâche Gradle
-  du plan relu** via TestKit offline (`outcome=SUCCESS`, `expectedOutput`,
-  artefact `build/smoke-probe.txt`). Checks TSV → `writeSmokeReport` →
-  `build/smoke/report.json` (`versions{lockSha, plugin}` en CI).
-* `ci/run.sh smoke` (`:planner-plugin:smokeTest`) + job CI `Smoke (deliverable
-  plan.json)` dans `test.yml` (workflow manuel, rapport uploadé).
-* `planner-plugin/gradle.lockfile` régénéré : configurations `functionalTest*`
-  ajoutées, versions inchangées.
-* Gates locales : compileKotlin / compileTestKotlin / compileFunctionalTestKotlin,
-  validatePlugins, assemble, ktlintCheck, verifySmokeCoverage, checkKotlinAbi
-  VERTS ; aucun test local ; zéro bump/tag/commit/publication ; surface
-  consommateur **non**.
-* Rapport `.agents/sessions/098-gbl-019-us6-smoke-planner.adoc`.
+* Mission : cleanup **source** ciblé, SANS release/bump/tag/publication/commit/push.
+* `planner-plugin/build.gradle.kts` : suppression du bloc local redondant
+  `publishing { repositories { mavenCentral() } }` (publication Central via nmcp ;
+  adhérence Sonatype redondante). Aucun autre `publishing { repositories }` local.
+* `jitpack.yml` (racine) supprimé via `git rm jitpack.yml` (politique pilote
+  2026-11-30 : JitPack abandonné).
+* Inchangés (reliquats) : `workspaceConventions` / `-Pchannel` /
+  `jitpackCatalogVersion` / `jitpackConventionsVersion` dans les deux
+  `settings.gradle.kts` ; bloc `nmcpSettings` conservé (centralisation nmcp pas
+  encore livrée/publiée).
+* Aucun test modifié → `TEST_COVERAGE_ANALYSIS.adoc` non touché.
+* Gates locales VERTS : `compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi` (`--no-daemon --console=plain`, BUILD SUCCESSFUL).
+* Surface consommateur : **non** (build/publication hygiene, aucune API).
+  Aucun bump (locale `0.0.3`), aucun tag/publication/commit.
+* Rapport `.agents/sessions/099-cleanup-publication-sonatype.adoc`.
+* Working tree : modifications S-099 non commitées (aucun commit/push demandé).
 
 == Preuve attendue (prérequis CI)
 
-* Lancer la CI manuelle :
+* Optionnel (S-098) : lancer la CI manuelle
   `gh workflow run test.yml --repo cccp-education/planner-gradle -f note="GBL-019 US-6 smoke planner"`
-* Vérifier le job `Smoke (deliverable plan.json)` vert + artefact `smoke-report`
-  (`planner-plugin/build/smoke/report.json`, `verdict=PASS`, `artifact=plan`,
-  `versions.plugin=planner-plugin`, `versions.pluginVersion=0.0.3`,
-  `versions.lockSha=<GITHUB_SHA>`).
+  et vérifier le job `Smoke (deliverable plan.json)` vert + `report.json` PASS.
+* Sur demande pilote : commit/push de l'arbre S-099 puis CI.
 
 == Rappels
 
 * Local = Build, Tests = CI : compiler uniquement, jamais `test`/`functionalTest`/
-  `cucumberTest`/`check`/`smokeTest`.
+  `cucumberTest`/`check`/`smokeTest`/`build`/`publish*`.
 * Zéro Python ; English only code/tests/features (gouvernance `.adoc` FR).
 * Commit/push autorisés ; indexer explicitement les fichiers (jamais `git add -A`).
 * Canal : défaut `central` ; JitPack désactivé (opt-in `-Pchannel=jitpack`).
@@ -57,7 +51,8 @@
 * `smokeTest` / `writeSmokeReport` / `verifySmokeCoverage` / `smoke` disponibles ;
   `functionalTest` ne contient que le smoke tagué (exclu de `functionalTest`),
   `failOnNoDiscoveredTests = false`.
-* Working tree : modifications S-098 non commitées (aucun commit/push demandé).
+* Reliquats : `nmcpSettings` local (centralisation nmcp non livrée), canal
+  `jitpack` désactivé conservé dans settings/`ci/run.sh`.
 
 == Pièges
 

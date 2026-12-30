@@ -136,9 +136,3 @@ publishingConventions {
     pomName = "Planner Gradle Plugin"
     pomDescription = gradlePlugin.plugins.getByName("planner").description
 }
-
-publishing {
-    repositories {
-        mavenCentral()
-    }
-}

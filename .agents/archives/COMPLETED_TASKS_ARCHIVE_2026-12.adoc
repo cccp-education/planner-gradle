@@ -57,3 +57,15 @@
 * `planner-plugin 0.0.3` : tag `v0.0.3`, Central `4e92fa93` + Portal, propagation 200.
 * Train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`).
 * Rapport `.agents/sessions/097-release-0.0.3-train-0.0.274.adoc`.
+
+== Session 099 — 2026-12-30 — EPIC transverse nettoyage publication (adhérences Sonatype), vague A
+
+=== Fait
+* Suppression du bloc local redondant `publishing { repositories { mavenCentral() } }` dans `planner-plugin/build.gradle.kts`.
+* Suppression du fichier legacy racine `jitpack.yml` (`git rm jitpack.yml`) — JitPack abandonné.
+* Reliquats conservés : logique `-Pchannel`/`workspaceConventions`/`jitpackCatalogVersion`/`jitpackConventionsVersion`, bloc `nmcpSettings` (centralisation nmcp différée).
+* Gates locales VERTS : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` ; aucun test local.
+* Surface consommateur **non** ; aucun bump/tag/publication/commit. Rapport `.agents/sessions/099-cleanup-publication-sonatype.adoc`.
+
+=== Prochaine session
+* Reliquats vague A (nmcp) ou preuve CI manuelle smoke S-098, sur demande pilote.

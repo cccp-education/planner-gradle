@@ -1,0 +1,70 @@
+= Session 099 — Nettoyage publication (adhérence Sonatype) — EPIC transverse vague A
+:session: 099
+:date: 2026-12-30
+:borough: Manhattan — planner-gradle (N2)
+:type: refactor / cleanup publication (EPIC transverse « refactor pins BOM + adhérences Sonatype », lot nettoyage publication, vague A)
+:statut: ✅ TERMINÉ (cleanup source ciblé ; aucun commit/push/release)
+
+== Mission
+
+Cleanup **source** ciblé de la publication, vague A, **sans** release/bump/tag/
+publication/commit/push :
+
+. Supprimer le bloc local redondant `publishing { repositories { mavenCentral() } }`
+  de `planner-plugin/build.gradle.kts` (publication Central via nmcp ; adhérence
+  Sonatype redondante identifiée par l'audit).
+. Supprimer le fichier legacy racine `jitpack.yml` (politique pilote 2026-11-30 :
+  JitPack abandonné ; « plus de `jitpack.yml` »).
+. Ne pas toucher la logique de canal `-Pchannel`/`workspaceConventions` ni le bloc
+  `nmcpSettings` (centralisation nmcp pas encore livrée/publiée → reliquat noté).
+. Gates locales (Local = Build) puis clôture gouvernance.
+
+== Livré
+
+. `planner-plugin/build.gradle.kts` : suppression du bloc local
+   `publishing { repositories { mavenCentral() } }` (dernier bloc de ce type du
+   dépôt ; la publication Central reste portée par `education.cccp.build.publishing`
+   + nmcp). Aucun autre bloc `publishing { repositories ... }` local ne subsiste
+   (`grep` vérifié).
+. `jitpack.yml` (racine) supprimé via `git rm jitpack.yml` (était suivi par git,
+   `git ls-files -- jitpack.yml` le confirmait) ; recette JitPack legacy retirée.
+. Inchangés (reliquats assumés) : `settings.gradle.kts` et
+   `planner-plugin/settings.gradle.kts` (logique `workspaceConventions` /
+   `-Pchannel` / `jitpackCatalogVersion` / `jitpackConventionsVersion`), bloc
+   `nmcpSettings` (`planner-plugin/settings.gradle.kts`), `ci/run.sh` (commentaire
+   canal). La centralisation nmcp n'est pas encore livrée/publiée.
+. Aucun test modifié → `.agents/TEST_COVERAGE_ANALYSIS.adoc` non touché.
+
+== Gates locales (Local = Build, aucun test local)
+
+Commande (dans `planner-plugin/`) :
+`./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain`
+
+Résultat : **BUILD SUCCESSFUL** (18 tâches ; `compileKotlin`,
+`compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`,
+`validatePlugins`, `checkKotlinAbi` VERTS). Aucun `test`/`check`/
+`functionalTest`/`cucumberTest`/`build`/`publish*` exécuté.
+
+== Surface consommateur
+
+Surface consommateur modifiée ? **non** (build/publication hygiene, aucune API).
+Aucun bump de version (locale `0.0.3` inchangée), aucun tag, aucune publication,
+aucun commit/push.
+
+== Reliquats
+
+* Centralisation `nmcpSettings` non encore livrée/publiée → bloc conservé dans
+  `planner-plugin/settings.gradle.kts` (à retirer au rollout de la centralisation).
+* Logique de canal `-Pchannel` / `jitpackCatalogVersion` / `jitpackConventionsVersion`
+  et commentaire `ci/run.sh` conservés (canal `jitpack` désactivé par défaut central).
+* Preuve CI manuelle du job smoke (S-098) toujours en attente pilote.
+* Vague A = cleanup source : pas de commit/push (arbre laissé modifié).
+
+== Fichiers
+
+* `planner-plugin/build.gradle.kts` (modifié)
+* `jitpack.yml` (supprimé, `git rm`)
+* `BACKLOG.adoc`, `PROMPT_REPRISE.adoc`, `.agents/PROMPT_REPRISE.adoc`,
+  `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/099-cleanup-publication-sonatype.adoc` (nouveau)

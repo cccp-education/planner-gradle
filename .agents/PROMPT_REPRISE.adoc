@@ -1,44 +1,45 @@
 = PROMPT_REPRISE — planner-plugin
-:session: 099
+:session: 100
 :date: 2026-12-30
-:etat: ✅ S-098 — GBL-019 US-6 smoke de livrable planner (code livré + preuve CI `52706366692` success, `report.json` PASS 8/8)
+:etat: ✅ S-099 — EPIC transverse nettoyage publication (vague A) : cleanup source ciblé, sans release/bump/tag/commit
+:epic_suivant: reliquats vague A (nmcp différé) ou preuve CI manuelle du smoke S-098, sur demande pilote
+
+== Session 099 — EPIC transverse « refactor pins BOM + adhérences Sonatype », lot nettoyage publication, vague A
+
+* Mission : cleanup **source** ciblé, SANS release/bump/tag/publication/commit/push.
+* `planner-plugin/build.gradle.kts` : suppression du bloc local redondant
+  `publishing { repositories { mavenCentral() } }` (publication Central via nmcp).
+* `jitpack.yml` (racine) supprimé via `git rm jitpack.yml` (JitPack abandonné,
+  politique pilote 2026-11-30).
+* Inchangés (reliquats) : `workspaceConventions` / `-Pchannel` /
+  `jitpackCatalogVersion` / `jitpackConventionsVersion` dans les settings ;
+  bloc `nmcpSettings` conservé (centralisation nmcp non livrée/publiée).
+* Aucun test modifié → `TEST_COVERAGE_ANALYSIS.adoc` non touché.
+* Gates locales VERTS : `compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi` (BUILD SUCCESSFUL, `--no-daemon --console=plain`).
+* Surface consommateur : **non** (build/publication hygiene, aucune API).
+  Aucun bump (locale `0.0.3`), aucun tag/publication/commit.
+* Rapport `.agents/sessions/099-cleanup-publication-sonatype.adoc`.
 
 == Session 098 — GBL-019 US-6 smoke de livrable planner
 
 * Convention `education.cccp.build.smoke` + `smoke { deliverable = "plan" }`.
 * Fixtures sales + `PlannerSmokeTest` `@Tag("smoke")` (LLM factice, retry,
-  persistence, relecture, **exécution réelle** de la tâche Gradle du plan via
-  TestKit offline) ; checks TSV → `build/smoke/report.json`.
-* `ci/run.sh smoke` + job CI `Smoke (deliverable plan.json)`.
-* Lockfile régénéré (configs `functionalTest*` ajoutées, versions inchangées).
-* Gates locales VERTS : compileKotlin/compileTestKotlin/compileFunctionalTestKotlin,
-  validatePlugins, assemble, ktlintCheck, verifySmokeCoverage, checkKotlinAbi.
-* Aucun test local ; zéro bump/tag/commit/publication ; surface consommateur non.
-* Preuve CI : run `52706366692` success, `report.json` PASS 8/8 (plan exécuté,
-  TestKit `SMOKE_PROBE_OK`). Commit `10ca7f2`.
+  persistence, relecture, exécution réelle via TestKit offline) ; checks TSV →
+  `build/smoke/report.json`.
+* Preuve CI : run `52706366692` success, `report.json` PASS 8/8 (commit `10ca7f2`).
 * Rapport `.agents/sessions/098-gbl-019-us6-smoke-planner.adoc`.
 
 == Session 097 — Release 0.0.3 + train 0.0.274
 
 * Tag `v0.0.3` (`909e19a`) ; Central `4e92fa93-f17a-41fa-90a5-d204674ee283` + Portal ; propagation 200.
 * Train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`).
-* Alignement `catalogVersion 0.0.274` + lockfiles settings.
 * Rapport `.agents/sessions/097-release-0.0.3-train-0.0.274.adoc`.
-
-== Session 096 — GBL-030 : remédiation CVE — bump Jackson `2.21.2` → `2.21.10`
-
-* `jackson = "2.21.2" → "2.21.10"` dans `gradle/libs.versions.toml` (racine)
-  et `planner-plugin/gradle/libs.versions.toml`.
-* `./gradlew dependencies --write-locks` (depuis `planner-plugin`) →
-  `planner-plugin/gradle.lockfile` régénéré + `settings-gradle.lockfile`.
-* Gates : `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `validatePlugins`,
-  `checkKotlinAbi` VERTS (Local = Build, aucun test local).
-* Surface consommateur modifiée ? **oui (POM jackson) → candidat release**.
-* Rapport `.agents/sessions/096-gbl-030-cve-bump-jackson.adoc`.
 
 == Rappels
 
-* Local = Build, Tests = CI : compiler uniquement, jamais `test`/`check`.
+* Local = Build, Tests = CI : compiler uniquement, jamais `test`/`check`/`build`/`publish*`.
 * Zéro Python ; English only code/tests/features (gouvernance `.adoc` FR).
 * Commit/push autorisés ; indexer explicitement les fichiers (jamais `git add -A`).
 * Canal : défaut `central` ; JitPack désactivé (opt-in `-Pchannel=jitpack`).
