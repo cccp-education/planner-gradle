@@ -3,7 +3,7 @@
 :date: 2026-12-30
 :borough: Manhattan — planner-gradle (N2)
 :type: rollout smoke GBL-019 (US-6)
-:statut: ✅ TERMINÉ (code livré ; preuve d'exécution = CI du push)
+:statut: ✅ TERMINÉ (code livré + preuve CI verte)
 
 == Mission
 
@@ -72,11 +72,17 @@ jamais exécuté).
 * Aucun `test`/`functionalTest`/`cucumberTest`/`check`/`smokeTest` exécuté.
 * Zéro bump/tag/commit/publication ; zéro secret ; zéro Python.
 
+== Preuve CI
+
+* Commit `10ca7f2` ; CI run **`52706366692`** **success** ; job
+  `Smoke (deliverable plan.json)`.
+* `report.json` : verdict **PASS 8/8** — plan exécuté, TestKit
+  `SMOKE_PROBE_OK`.
+
 == Limites / prérequis CI
 
 * La preuve d'exécution `smokeTest` + `report.json` (`versions{lockSha, plugin}`)
-  reste à obtenir par **CI manuelle** (`gh workflow run test.yml --repo
-  cccp-education/planner-gradle`), job `Smoke (deliverable plan.json)`.
+  est obtenue par CI (run `52706366692`, success).
 * Le plan planner n'a pas de DAG d'exécution au-delà de la hiérarchie
   EPIC→US→TASK : l'« ordre/DAG exécuté » porte sur cet ordre hiérarchique et
   sur l'exécution réelle de la tâche GRADLE du plan.

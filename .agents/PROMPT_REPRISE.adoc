@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — planner-plugin
 :session: 099
 :date: 2026-12-30
-:etat: ✅ S-098 — GBL-019 US-6 smoke de livrable planner (code livré, preuve = CI)
+:etat: ✅ S-098 — GBL-019 US-6 smoke de livrable planner (code livré + preuve CI `52706366692` success, `report.json` PASS 8/8)
 
 == Session 098 — GBL-019 US-6 smoke de livrable planner
 
@@ -14,6 +14,8 @@
 * Gates locales VERTS : compileKotlin/compileTestKotlin/compileFunctionalTestKotlin,
   validatePlugins, assemble, ktlintCheck, verifySmokeCoverage, checkKotlinAbi.
 * Aucun test local ; zéro bump/tag/commit/publication ; surface consommateur non.
+* Preuve CI : run `52706366692` success, `report.json` PASS 8/8 (plan exécuté,
+  TestKit `SMOKE_PROBE_OK`). Commit `10ca7f2`.
 * Rapport `.agents/sessions/098-gbl-019-us6-smoke-planner.adoc`.
 
 == Session 097 — Release 0.0.3 + train 0.0.274
