@@ -69,3 +69,15 @@
 
 === Prochaine session
 * Reliquats vague A (nmcp) ou preuve CI manuelle smoke S-098, sur demande pilote.
+
+== Session 100 — 2026-12-30 — CNV-25 vague B : rollout centralisation nmcp Central Portal
+
+=== Fait
+* `planner-plugin/settings.gradle.kts` : `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; retrait du pin local `com.gradleup.nmcp.settings` `1.5.0`, du bloc `val globalProps` et du bloc `nmcpSettings { centralPortal { ... } }`.
+* `workspaceConventions` conservé (`catalogVersion = "0.0.274"` inchangé) + logique canal/JitPack conservée.
+* `planner-plugin/gradle.lockfile` réaligné : `workspace-bom` `0.0.127 → 0.0.278`.
+* Gates locales VERTS : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` ; garde `verifyCentralPortalCentralized` VERTE (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
+* Surface consommateur **non** (settings/build hygiene, version `0.0.3` inchangée) ; aucun bump/tag/publication/commit/test local.
+
+=== Prochaine session
+* Re-pin catalogue (optionnel), preuve CI manuelle du smoke S-098, ou reliquats vague A, sur demande pilote.

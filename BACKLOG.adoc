@@ -4,7 +4,8 @@
 :toc: left
 :sectnums:
 
-_Dernière mise à jour : 2026-12-30 (S-099 — **EPIC transverse nettoyage publication vague A ✅** : suppression bloc local `publishing { repositories { mavenCentral() } }` + `git rm jitpack.yml` ; logique `-Pchannel`/`nmcpSettings` conservés (reliquats, nmcp différé) ; gates locales VERTS ; surface consommateur non ; aucun bump/tag/publication/commit.)_
+_Dernière mise à jour : 2026-12-30 (S-100 — **CNV-25 vague B : rollout centralisation nmcp Central Portal ✅** : `planner-plugin/settings.gradle.kts` passe `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; retrait du pin local `com.gradleup.nmcp.settings` `1.5.0`, du bloc `val globalProps` et du bloc `nmcpSettings { centralPortal { ... } }` ; `workspaceConventions` conservé (`catalogVersion = "0.0.274"` inchangé) + logique canal/JitPack conservée ; grep 0 match ; `gradle.lockfile` réaligné `workspace-bom 0.0.127 → 0.0.278` ; garde `verifyCentralPortalCentralized` VERTE ; gates locales VERTS ; surface consommateur non ; aucun bump/tag/commit/publication/test local.)_
+_Dernière mise à jour (antérieure) : 2026-12-30 (S-099 — **EPIC transverse nettoyage publication vague A ✅** : suppression bloc local `publishing { repositories { mavenCentral() } }` + `git rm jitpack.yml` ; logique `-Pchannel`/`nmcpSettings` conservés (reliquats, nmcp différé) ; gates locales VERTS ; surface consommateur non ; aucun bump/tag/publication/commit.)_
 _Dernière mise à jour (antérieure) : 2026-12-29 (S-097 — **GBL-030 remédiation CVE ✅ TERMINÉE** : `planner-plugin 0.0.3` publié (tag `v0.0.3`, Central `4e92fa93` + Portal, propagation 200) + train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`) ; purge du POM stale `0.0.2` jackson 2.18.2 ; alignement catalogue 0.0.274.)_
 _Dernière mise à jour (antérieure) : 2026-12-29 (S-095 — **CNV-21-4** : adoption de la convention `quality` (explicit API, ABI `api/planner-plugin.api`, lockfiles, warnings-as-errors) ; gates statiques VERTS ; surface consommateur non.)
 _Dernière mise à jour (antérieure) : 2026-10-26 (S-082 — **PLN-REVIEW-2 BLOQUÉ** : tentative de consommation du registre N0 `vibecoding-contracts:0.0.1` → `NoSuchMethodError`, car `codebase-plugin:0.0.17` **embarque** une version plus récente de `contracts.vibecoding.registry.ToolRegistry` (API 4 paramètres) dans son JAR, tandis que le contrat Central 0.0.1 est l'API 2 paramètres. Revert `f4231f5`, baseline verte run `40267950103`. Correctif propre = codebase unshading + publication `vibecoding-contracts 0.0.2` + re-pin planner ; aucun workaround réflexion. `PLN-REVIEW-2` 🔴 BLOQUÉ. S-081 : PLN-REVIEW-1 ✅, CI `40242776506` verte.)_
@@ -893,11 +894,12 @@ _Rollout GBL-019 US-6 : le `plan.json` produit par `planner` doit être
 * [x] Implémenter le smoke de livrable planner (LLM factice, fixture sale, exécution réelle du plan, report.json, garde couverture, CI) — ✅ S-098.
 * [ ] Preuve CI manuelle `gh workflow run test.yml --repo cccp-education/planner-gradle` (job `Smoke (deliverable plan.json)`) — 🟡 prérequis pilote.
 
-== ✅ EPIC transverse — Refactor pins BOM + adhérences Sonatype (nettoyage publication, vague A) — TERMINÉ (S-099)
+== ✅ EPIC transverse — Refactor pins BOM + adhérences Sonatype (nettoyage publication, vagues A + B) — TERMINÉ (S-099/S-100)
 
-_Source_ : EPIC transverse « refactor pins BOM + adhérences Sonatype », lot
-nettoyage publication, vague A (pilotage hors planner). Cleanup **source**
-ciblé, sans release/bump/tag/publication/commit.
+_Source_ : EPIC transverse « refactor pins BOM + adhérences Sonatype », lots
+nettoyage publication (vague A) et rollout centralisation nmcp Central Portal
+(vague B, CNV-25, après pilote `dashboard-flow`). Cleanup **source** ciblé, sans
+release/bump/tag/publication/commit.
 
 [cols="1,4,1,2", options="header"]
 |===
@@ -907,8 +909,14 @@ ciblé, sans release/bump/tag/publication/commit.
 | Suppression du bloc local redondant `publishing { repositories { mavenCentral() } }` de `planner-plugin/build.gradle.kts` + suppression du fichier legacy racine `jitpack.yml` (`git rm`). Logique `-Pchannel`/`workspaceConventions` et bloc `nmcpSettings` conservés.
 | 1
 | ✅ TERMINÉ (S-099) — pilote/vague A ; gates locales VERTS ; surface consommateur non
+
+| NMCP-CENTRALIZED-B-PLN
+| **CNV-25 vague B** — `planner-plugin/settings.gradle.kts` : `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; retrait du pin local `com.gradleup.nmcp.settings` `1.5.0`, du bloc `val globalProps` et du bloc `nmcpSettings { centralPortal { ... } }` ; `workspaceConventions` conservé (`catalogVersion = "0.0.274"` inchangé) + logique canal/JitPack conservée ; `gradle.lockfile` réaligné (`workspace-bom 0.0.127 → 0.0.278`) ; garde `verifyCentralPortalCentralized` VERTE.
+| 1
+| ✅ TERMINÉ (S-100) — vague B / rollout centralisation ; gates locales VERTS ; surface consommateur non
 |===
 
 * [x] Nettoyage publication planner (bloc `publishing { repositories { mavenCentral() } }` + `jitpack.yml`) — ✅ S-099.
-* [ ] Centralisation `nmcpSettings` (retrait du bloc local) — 🟡 DIFFÉRÉ (centralisation nmcp pas encore livrée/publiée).
+* [x] Centralisation `nmcpSettings` (retrait du bloc local, convention settings `0.0.61`) — ✅ S-100 (vague B).
+* [ ] Re-pin catalogue `workspaceConventions.catalogVersion` (`0.0.274`) — 🟡 CONSERVÉ (hors périmètre rollout centralisation ; re-pin sur demande pilote).
 * [ ] Logique de canal `-Pchannel` / `jitpackCatalogVersion` / `jitpackConventionsVersion` / commentaire `ci/run.sh` — 🟡 CONSERVÉE (canal `jitpack` désactivé par défaut central).

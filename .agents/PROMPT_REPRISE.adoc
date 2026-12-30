@@ -1,45 +1,41 @@
 = PROMPT_REPRISE — planner-plugin
-:session: 100
+:session: 101
 :date: 2026-12-30
-:etat: ✅ S-099 — EPIC transverse nettoyage publication (vague A) : cleanup source ciblé, sans release/bump/tag/commit
-:epic_suivant: reliquats vague A (nmcp différé) ou preuve CI manuelle du smoke S-098, sur demande pilote
+:etat: ✅ S-100 — CNV-25 vague B : centralisation nmcp Central Portal (settings 0.0.61, lock realigné BOM 0.0.278)
+:epic_suivant: re-pin catalogue (optionnel), preuve CI manuelle du smoke S-098, ou reliquats vague A, sur demande pilote
 
-== Session 099 — EPIC transverse « refactor pins BOM + adhérences Sonatype », lot nettoyage publication, vague A
+== Session 100 — CNV-25 vague B : rollout centralisation nmcp (planner)
 
-* Mission : cleanup **source** ciblé, SANS release/bump/tag/publication/commit/push.
-* `planner-plugin/build.gradle.kts` : suppression du bloc local redondant
-  `publishing { repositories { mavenCentral() } }` (publication Central via nmcp).
-* `jitpack.yml` (racine) supprimé via `git rm jitpack.yml` (JitPack abandonné,
-  politique pilote 2026-11-30).
-* Inchangés (reliquats) : `workspaceConventions` / `-Pchannel` /
-  `jitpackCatalogVersion` / `jitpackConventionsVersion` dans les settings ;
-  bloc `nmcpSettings` conservé (centralisation nmcp non livrée/publiée).
-* Aucun test modifié → `TEST_COVERAGE_ANALYSIS.adoc` non touché.
+* Mission : passer `planner-plugin/settings.gradle.kts` à la centralisation nmcp
+  (après pilote `dashboard-flow`), SANS commit/push/tag/publication/test local.
+* `planner-plugin/settings.gradle.kts` : `education.cccp.build.workspace`
+  `0.0.57` → `0.0.61` ; retrait de `com.gradleup.nmcp.settings` `1.5.0`,
+  du bloc `val globalProps` et du bloc `nmcpSettings { centralPortal { ... } }`.
+  `workspaceConventions` conservé (`catalogVersion = "0.0.274"` inchangé) +
+  logique canal/JitPack conservée.
+* Grep de contrôle (`nmcpSettings|globalProps|com.gradleup.nmcp.settings|
+  ossrhUsername|ossrhPassword`) : 0 match.
+* `planner-plugin/gradle.lockfile` réaligné (`dependencies --write-locks`) :
+  `workspace-bom` `0.0.127 → 0.0.278` (+ deps de test alignées BOM).
 * Gates locales VERTS : `compileKotlin`, `compileTestKotlin`,
   `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
-  `checkKotlinAbi` (BUILD SUCCESSFUL, `--no-daemon --console=plain`).
-* Surface consommateur : **non** (build/publication hygiene, aucune API).
-  Aucun bump (locale `0.0.3`), aucun tag/publication/commit.
+  `checkKotlinAbi` (BUILD SUCCESSFUL).
+* Garde : `verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true`
+  → BUILD SUCCESSFUL, `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* Surface consommateur : **non** (settings/build hygiene, version `0.0.3`
+  inchangée). Aucun bump, aucun tag/publication/commit.
+* Rapport `.agents/sessions/100-nmcp-centralized-rollout.adoc`.
+
+== Session 099 — EPIC transverse nettoyage publication (vague A)
+
+* `planner-plugin/build.gradle.kts` : suppression du bloc local redondant
+  `publishing { repositories { mavenCentral() } }` ; `jitpack.yml` supprimé.
 * Rapport `.agents/sessions/099-cleanup-publication-sonatype.adoc`.
-
-== Session 098 — GBL-019 US-6 smoke de livrable planner
-
-* Convention `education.cccp.build.smoke` + `smoke { deliverable = "plan" }`.
-* Fixtures sales + `PlannerSmokeTest` `@Tag("smoke")` (LLM factice, retry,
-  persistence, relecture, exécution réelle via TestKit offline) ; checks TSV →
-  `build/smoke/report.json`.
-* Preuve CI : run `52706366692` success, `report.json` PASS 8/8 (commit `10ca7f2`).
-* Rapport `.agents/sessions/098-gbl-019-us6-smoke-planner.adoc`.
-
-== Session 097 — Release 0.0.3 + train 0.0.274
-
-* Tag `v0.0.3` (`909e19a`) ; Central `4e92fa93-f17a-41fa-90a5-d204674ee283` + Portal ; propagation 200.
-* Train MEMPHIS `0.0.274` (BOM/catalogue `4d12e4b9`, lock `5fc45df`).
-* Rapport `.agents/sessions/097-release-0.0.3-train-0.0.274.adoc`.
 
 == Rappels
 
-* Local = Build, Tests = CI : compiler uniquement, jamais `test`/`check`/`build`/`publish*`.
+* Local = Build, Tests = CI : compiler uniquement, jamais `test`/`check`/
+  `functionalTest`/`cucumberTest`/`build`/`publish*`.
 * Zéro Python ; English only code/tests/features (gouvernance `.adoc` FR).
 * Commit/push autorisés ; indexer explicitement les fichiers (jamais `git add -A`).
 * Canal : défaut `central` ; JitPack désactivé (opt-in `-Pchannel=jitpack`).
@@ -48,15 +44,14 @@
 == État du code (sortie de session)
 
 * Version locale `0.0.3` (publiée Central + Portal ; train MEMPHIS `0.0.274`).
-* `jackson = 2.21.10` (dev) ; lock résolu `jackson 2.22.1` via BOM.
-* `codebase = 0.0.18`, `koog = 1.3.0` (catalogue plugin), catalogue ws `0.0.274`.
-* `PlannerExtension` : `aiProvider`, `intention`, `specsDir`, `planOutputDir`.
+* `conventions` settings `0.0.61` ; `workspaceConventions.catalogVersion` `0.0.274`.
+* Lock résolu : `workspace-bom 0.0.278` (via conventions 0.0.61).
+* `codebase = 0.0.18`, `koog = 1.3.0` (catalogue plugin).
 * `generatePlan` : stdout + `plan.json`/`metadata.json`/`plan.adoc`.
 * `smokeTest` / `writeSmokeReport` / `verifySmokeCoverage` / `smoke` disponibles.
 
 == Pièges
 
-* Un JAR N1 peut **shader** un contrat N0 (PLN-REVIEW-2) ; corriger la source
-  du shade, jamais par réflexion.
-* Le build `planner-plugin` est autonome : lancer `./gradlew` depuis
-  `planner-plugin/` (le lockfile porte `:dependencies`, plus `:planner-plugin:`).
+* Changer la version du settings plugin `education.cccp.build.workspace` peut
+  changer la BOM contrainte : relancer `./gradlew dependencies --write-locks`
+  depuis `planner-plugin/` avant les gates.

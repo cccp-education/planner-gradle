@@ -1,0 +1,75 @@
+= Session 100 — Rollout centralisation nmcp Central Portal (vague B) — planner
+:session: 100
+:date: 2026-12-30
+:borough: Manhattan — planner-gradle (N2)
+:type: build / publication hygiene (CNV-25 — rollout centralisation nmcp, vague B)
+:statut: ✅ TERMINÉ (settings centralisé ; aucun commit/push/tag/release/test local)
+
+== Mission
+
+Vague B du rollout Central Portal / nmcp centralisé (CNV-25), après le pilote
+`dashboard-flow` validé. `conventions-plugin 0.0.61` (Central + Portal, tag
+`v0.0.61`) applique désormais `com.gradleup.nmcp.settings` et configure
+`nmcpSettings.centralPortal` depuis la convention settings
+`education.cccp.build.workspace` (garde opt-in `verifyCentralPortalCentralized`,
+`-PverifyCentralPortalCentralized.enabled=true`).
+
+Portée : `planner-gradle` uniquement. Aucun autre dépôt touché.
+
+== Livré
+
+. `planner-plugin/settings.gradle.kts` :
+   * `id("education.cccp.build.workspace") version "0.0.57"` → `"0.0.61"` ;
+   * retrait du pin local `id("com.gradleup.nmcp.settings").version("1.5.0")` ;
+   * retrait du bloc `val globalProps = ...` et du bloc
+     `nmcpSettings { centralPortal { ... } }` ;
+   * `workspaceConventions { ... }` conservé à l'identique (`catalogVersion`
+     laissé à `0.0.274` — rollout centralisation seul, pas de re-pin catalogue) ;
+   * logique canal / JitPack conservée.
+. Grep de contrôle : `nmcpSettings|globalProps|com.gradleup.nmcp.settings|ossrhUsername|ossrhPassword`
+   → **0 match** dans `planner-plugin/settings.gradle.kts`.
+. `planner-plugin/gradle.lockfile` réaligné (`./gradlew dependencies --write-locks`) :
+   * `education.cccp:workspace-bom` `0.0.127` → **`0.0.278`** (attendu via
+     conventions 0.0.61) ;
+   * dépendances de test alignées par la nouvelle BOM (`jackson 2.22.4` en
+     test/functional, `commons-io 2.22.0`, `byte-buddy 1.18.3`,
+     `assertj-core 3.27.7`) ;
+   * `settings-gradle.lockfile` inchangé (`workspace-catalog:0.0.274`).
+. Aucun test modifié → `.agents/TEST_COVERAGE_ANALYSIS.adoc` non touché.
+
+== Gates locales (Local = Build, aucun test local)
+
+Dans `planner-plugin/` :
+
+. `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain`
+   → **BUILD SUCCESSFUL** (18 tâches ; `compileKotlin`, `compileTestKotlin`,
+   `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+   `checkKotlinAbi` VERTS).
+. `./gradlew dependencies --write-locks --no-daemon --console=plain`
+   → **BUILD SUCCESSFUL** (lockfile réaligné sur `workspace-bom:0.0.278`).
+. `./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true --no-daemon --console=plain`
+   → **BUILD SUCCESSFUL** — `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+
+Aucun `test`/`check`/`functionalTest`/`cucumberTest`/`build`/`publish*` exécuté.
+
+== Surface consommateur
+
+Surface consommateur modifiée ? **non** (settings/build hygiene, version `0.0.3`
+inchangée). Aucun bump, aucun tag, aucun commit/push, aucune publication.
+
+== Reliquats
+
+* `workspaceConventions` : `catalogVersion = "0.0.274"` conservé (rollout
+  centralisation seul ; re-pin catalogue hors périmètre de cette vague).
+* Logique canal `-Pchannel` / `jitpackCatalogVersion` / `jitpackConventionsVersion`
+  conservée (JitPack désactivé par défaut central).
+* Preuve CI manuelle du job smoke S-098 toujours en attente pilote.
+
+== Fichiers
+
+* `planner-plugin/settings.gradle.kts` (modifié)
+* `planner-plugin/gradle.lockfile` (modifié — `workspace-bom:0.0.278`)
+* `BACKLOG.adoc`, `PROMPT_REPRISE.adoc`, `.agents/PROMPT_REPRISE.adoc`,
+  `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/100-nmcp-centralized-rollout.adoc` (nouveau)
