@@ -1,0 +1,69 @@
+= Session 102 — Alignement du settings racine sur conventions 0.0.61 / catalogue 0.0.279
+:session: 102
+:date: 2026-12-30
+:statut: ✅ (périmètre dépôt)
+
+== Cause
+
+Le sous-build `planner-plugin` (PINS-BOM-5, commit `a565c42`) importe
+`build.workspace.WorkspaceCatalogCoordinates.workspaceBomNotation`, helper fourni
+par `education.cccp.build.workspace` `0.0.61`, mais le settings racine
+`planner-gradle/settings.gradle.kts` était resté sur `0.0.57` et
+`catalogVersion = "0.0.274"` (avec `settings-gradle.lockfile`
+`workspace-catalog:0.0.274`). Le job croisé `Check · planner` de
+`workspace-bom` (run `52849736338`) échouait :
+`Unresolved reference 'workspaceBomNotation'` — le build racine ne voyait pas le
+helper `0.0.61`.
+
+== Modifications
+
+* `settings.gradle.kts` racine : `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `workspaceConventions.catalogVersion` `0.0.274 → 0.0.279`
+  (`jitpackCatalogVersion`, `jitpackConventionsVersion`, `projectName` conservés).
+* `settings-gradle.lockfile` racine régénéré par
+  `./gradlew dependencies --write-locks` :
+  `education.cccp:workspace-catalog:0.0.279=incomingCatalogForWs0`.
+* `planner-plugin/build.gradle.kts` : mise en forme ktlint
+  (`standard:chain-method-continuation` sur `ws.versions.workspace.bom.get()`),
+  révélée par `ktlintCheck` ; aucun changement sémantique ni de surface.
+* Locks du sous-build vérifiés alignés (non modifiés) :
+  `planner-plugin/settings-gradle.lockfile` (`workspace-catalog:0.0.279`) et
+  `planner-plugin/gradle.lockfile` (`workspace-bom:0.0.279`).
+
+== Commandes et preuves (Local = Build)
+
+[source,shell]
+----
+./gradlew dependencies --write-locks --no-daemon --console=plain   # racine
+→ BUILD SUCCESSFUL ; settings-gradle.lockfile : workspace-catalog 0.0.279
+
+./gradlew help -Dmaven.repo.local=/tmp/empty-m2 --no-daemon --console=plain   # racine
+→ BUILD SUCCESSFUL (conventions 0.0.61 résolues hors mavenLocal local)
+
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin \
+  ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain   # planner-plugin
+→ BUILD SUCCESSFUL
+
+./gradlew verifyWorkspaceBomPin -PverifyWorkspaceBomPin.enabled=true   # planner-plugin
+→ WORKSPACE BOM PIN OK: expected '0.0.279', 6 file(s) analyzed
+
+diff planner-plugin/surface.txt planner-plugin/build/surface.txt
+→ identique (aucun delta surface)
+----
+
+Aucun `test`/`check`/`build`/`publish*` local, aucun bump/tag/publication, zéro
+secret, zéro Python.
+
+== Surface consommateur
+
+**Non** (settings/build hygiene + mise en forme ktlint) → pas de bump, pas de
+release.
+
+== CI
+
+CI manuelle `test.yml` (`cccp-education/planner-gradle`) : à déclencher.
+
+== Portée workspace
+
+Corrige le job croisé `Check · planner` de `workspace-bom` (run `52849736338`,
+`Unresolved reference 'workspaceBomNotation'`). Aucun autre dépôt modifié.
