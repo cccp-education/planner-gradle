@@ -1,47 +1,34 @@
-/home/cheroliv/workspace/foundry/public/planner-gradle/PROMPT_REPRISE.adoc
-
-== Session 103 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
-
-* `settings.gradle.kts` racine + `planner-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source conventions ; `planner-plugin/build.gradle.kts` : `education.cccp.build.hygiene` (`actionsPinned`/`changelog`/`evals`).
-* `CHANGELOG.md` racine ; action `.github/actions/checkout-conventions-source/action.yml` ; workflows `test`/`decompose` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
-* Gates locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned` (3 files, 15 uses, 0 warning), `verifyChangelogEntry`, `verifyEvals` VERT (plugin et racine). Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
-* Rapport `.agents/sessions/103-cnv-hyg-3-source-rollout.adoc`.
-
-== Session 102 — Alignement settings racine conventions 0.0.61 / catalogue 0.0.279 (2026-12-30)
-
-* Cause : settings racine resté `0.0.57` / `0.0.274` alors que `planner-plugin` (PINS-BOM-5, `a565c42`) importe `WorkspaceCatalogCoordinates.workspaceBomNotation` (helper 0.0.61) → job croisé `Check · planner` de `workspace-bom` (run `52849736338`) rouge `Unresolved reference 'workspaceBomNotation'`.
-* `settings.gradle.kts` racine : `education.cccp.build.workspace` `0.0.57 → 0.0.61`, `catalogVersion` `0.0.274 → 0.0.279` (jitpack*/projectName conservés) ; `settings-gradle.lockfile` régénéré (`workspace-catalog:0.0.279`) ; `planner-plugin/build.gradle.kts` mise en forme ktlint (`chain-method-continuation`, zéro changement sémantique).
-* Preuves (Local = Build) : `help -Dmaven.repo.local=/tmp/empty-m2` racine VERT ; gates `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ; `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; surface identique (aucun delta).
-* Aucun bump/tag/publication/test local. Rapport `.agents/sessions/102-fix-root-settings-conventions-0-0-61.adoc`.
-:session: 102
-:date: 2026-12-30
-:etat: ✅ S-102 — settings racine aligné conventions 0.0.61 / catalogue 0.0.279 (corrige Check · planner workspace-bom)
+= Prompt de Reprise — Planner Gradle — Session 104 TERMINÉE → 105
+:session: 104
+:date: 2026-12-31
+:etat: ✅ S-104 — rollout catalogue workspace `0.0.281` + settings plugin `0.0.62` ; locks rafraîchis ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
+:epic_actif: aucun
 :epic_suivant: preuve CI manuelle, release sur demande pilote, ou reliquats vague A
 
-== Session 101 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
+== État (sortie de session)
 
-* `planner-plugin/settings.gradle.kts` : `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; plateforme ajoutée `compileOnly`/`testImplementation`.
-* `verifyWorkspaceBomPin` (`-PverifyWorkspaceBomPin.enabled=true`) → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS. Aucun bump/publication/tag, aucun test local.
-* Rapport `.agents/sessions/101-pins-bom-5-rollout.adoc`.
+* Settings plugin `education.cccp.build.workspace` `0.0.62` ;
+  `workspaceConventions.catalogVersion = "0.0.281"` (racine et
+  `planner-plugin`).
+* Locks rafraîchis : `planner-plugin/gradle.lockfile` (`workspace-bom`
+  `0.279 → 0.281`), `settings-gradle.lockfile` racine et
+  `planner-plugin/settings-gradle.lockfile` alignés.
+* Gardes statiques VERTES : `verifyWorkspaceBomPin` (attendu `0.281`),
+  `verifyCentralPortalCentralized`, `verifyNoGuardDuplication`.
+* Compiles VERTS : `compileKotlin`, `compileTestKotlin`.
+* `CHANGELOG.md` mis à jour.
+* CI re-dispatchée verte (voir
+  `conventions-gradle/.agents/sessions/147-rollout-ci-results-bakery-e2e-fix.adoc`).
+* Version locale `0.0.3` inchangée ; aucune publication/tag ; surface
+  consommateur non modifiée.
+* Rapport `.agents/sessions/104-rollout-bom-0.0.281.adoc`.
+
+== Prochaine session 105
+
+* Preuve CI manuelle, release sur demande pilote, ou reliquats vague A.
 
 == Rappels
 
-* Local = Build, Tests = CI : compiler uniquement, jamais `test`/`check`/`functionalTest`/`cucumberTest`/`build`/`publish*`.
-* Zéro Python ; English only code/tests/features (gouvernance `.adoc` FR).
-* Commit/push autorisés ; indexer explicitement les fichiers (jamais `git add -A`).
-* Canal : défaut `central` ; JitPack désactivé (opt-in `-Pchannel=jitpack`).
-* Version = tag `vX.Y.Z` : bump **avant** le tag, version servie `X.Y.Z`.
-
-== État du code (sortie de session)
-
-* Version locale `0.0.3` (publiée Central + Portal ; train MEMPHIS `0.0.274`).
-* `conventions` settings `0.0.61` ; `workspaceConventions.catalogVersion` `0.0.279` (racine **et** `planner-plugin`).
-* Locks : racine `workspace-catalog 0.0.279` ; plugin `workspace-bom 0.0.279` / `workspace-catalog 0.0.279`.
-* `codebase = 0.0.18`, `koog = 1.3.0` (catalogue plugin).
-* `generatePlan` : stdout + `plan.json`/`metadata.json`/`plan.adoc`.
-* `smokeTest` / `writeSmokeReport` / `verifySmokeCoverage` / `smoke` disponibles.
-
-== Pièges
-
-* Maintenir racine et `planner-plugin` alignés (`0.0.61` / `0.0.279`) : sinon le build racine ne voit pas les helpers du settings plugin (job croisé `Check · planner` rouge).
-* Changer la version du settings plugin `education.cccp.build.workspace` peut changer la BOM contrainte : relancer `./gradlew dependencies --write-locks` depuis `planner-plugin/` — et à la racine pour `settings-gradle.lockfile` — avant les gates.
+* Local = Build, Tests = CI (aucun test local).
+* Zéro secret ; zéro Python ; English only code/tests ; gouvernance FR.
+* Maintenir racine et `planner-plugin` alignés (`0.0.62` / `0.281`).
