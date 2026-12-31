@@ -3,18 +3,13 @@ import build.workspace.WorkspaceCatalogCoordinates
 
 plugins {
     alias(libs.plugins.publish)
-    id("education.cccp.build.gradle-plugin")
-    id("education.cccp.build.publishing")
+    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // lint, kover and hygiene composed from the conventions source tree.
+    id("education.cccp.build.borough.plugin")
     id("education.cccp.build.cucumber")
-    id("education.cccp.build.lint")
     // GBL-019 US-6 — deliverable smoke (executable plan.json, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke")
-    // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
-    id("education.cccp.build.quality")
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
-    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
-    // source tree (see `settings.gradle.kts` source substitution).
-    id("education.cccp.build.hygiene")
 }
 
 // CNV-HYG-3 — the plugin is built either autonomously (root = planner-plugin)
