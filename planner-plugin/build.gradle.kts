@@ -12,6 +12,32 @@ plugins {
     // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
     id("education.cccp.build.quality")
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
+    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
+    // source tree (see `settings.gradle.kts` source substitution).
+    id("education.cccp.build.hygiene")
+}
+
+// CNV-HYG-3 — the plugin is built either autonomously (root = planner-plugin)
+// or from the repository root (`include(":planner-plugin")`); the `.github/`
+// tree and `CHANGELOG.md` live at the repository root.
+val repositoryRoot: File =
+    if (rootProject.projectDir.name == "planner-plugin") {
+        rootProject.projectDir.parentFile
+    } else {
+        rootProject.projectDir
+    }
+hygieneConventions {
+    actionsPinned {
+        enabled = true
+        rootDir = repositoryRoot
+    }
+    changelog {
+        enabled = true
+        file = repositoryRoot.resolve("CHANGELOG.md").absolutePath
+    }
+    evals {
+        enabled = true
+    }
 }
 
 group = "education.cccp"

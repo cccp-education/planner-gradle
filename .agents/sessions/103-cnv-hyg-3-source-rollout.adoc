@@ -1,0 +1,48 @@
+= Session 103 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (planner-gradle)
+:date: 2026-12-31
+:session: 103
+:us: CNV-HYG-3 (rollout, vague 3)
+:borough: Manhattan — planner-gradle (N2)
+
+== Mission
+
+Généraliser le rollout CNV-HYG-3 par substitution source de `conventions-plugin`,
+sans release, sans bump (`conventions-plugin` reste `0.0.61`, `planner-plugin`
+reste `0.0.3`), sans publication, sans tag ni train.
+
+== Livré
+
+* `settings.gradle.kts` (racine) et `planner-plugin/settings.gradle.kts` :
+  `includeBuild` conditionnel du source `conventions-gradle`.
+* `planner-plugin/build.gradle.kts` : `id("education.cccp.build.hygiene")` +
+  `hygieneConventions` (`actionsPinned.rootDir` robuste racine/autonome,
+  `changelog` racine, `evals` défauts).
+* `CHANGELOG.md` racine créé (Keep a Changelog 1.1.0 + SemVer, anglais).
+* Action `.github/actions/checkout-conventions-source/action.yml` ; workflows
+  `test.yml` et `decompose.yml` : actions SHA-pinned (`checkout`, `setup-java`,
+  `setup-gradle`, `upload-artifact`, `verify-gradle-wrapper@040c6a2… # v0.0.61`)
+  + checkout conventions avant Gradle ; `.gitignore` `.deps`.
+* Note : aucune garde de publication locale ne bloquait (pas de `validatePlugins`
+  applicable, build root vs plugin).
+
+== Vérifications locales (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Commande | Résultat
+| `planner-plugin` `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins --offline -q` | ✅ VERT
+| `planner-plugin` `verifyActionsPinned verifyChangelogEntry verifyEvals --offline` | ✅ VERT (`ACTIONS PIN OK: 3 file(s), 15 uses scanned, 0 warning(s)`)
+| racine `./gradlew :planner-plugin:verifyActionsPinned :planner-plugin:verifyChangelogEntry :planner-plugin:verifyEvals --offline` | ✅ VERT
+|===
+
+== Gouvernance
+
+* `.agents/PROMPT_REPRISE.adoc` (S-103), `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Rapport `.agents/sessions/103-cnv-hyg-3-source-rollout.adoc`.
+
+== Bilan
+
+* Aucun bump/publication/tag/train, zéro secret, zéro Python ; surface
+  consommateur **non** ; CI `test.yml` manuel à déclencher après push.

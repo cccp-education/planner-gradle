@@ -1,5 +1,12 @@
 /home/cheroliv/workspace/foundry/public/planner-gradle/PROMPT_REPRISE.adoc
 
+== Session 103 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
+
+* `settings.gradle.kts` racine + `planner-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source conventions ; `planner-plugin/build.gradle.kts` : `education.cccp.build.hygiene` (`actionsPinned`/`changelog`/`evals`).
+* `CHANGELOG.md` racine ; action `.github/actions/checkout-conventions-source/action.yml` ; workflows `test`/`decompose` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned` (3 files, 15 uses, 0 warning), `verifyChangelogEntry`, `verifyEvals` VERT (plugin et racine). Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
+* Rapport `.agents/sessions/103-cnv-hyg-3-source-rollout.adoc`.
+
 == Session 102 — Alignement settings racine conventions 0.0.61 / catalogue 0.0.279 (2026-12-30)
 
 * Cause : settings racine resté `0.0.57` / `0.0.274` alors que `planner-plugin` (PINS-BOM-5, `a565c42`) importe `WorkspaceCatalogCoordinates.workspaceBomNotation` (helper 0.0.61) → job croisé `Check · planner` de `workspace-bom` (run `52849736338`) rouge `Unresolved reference 'workspaceBomNotation'`.
