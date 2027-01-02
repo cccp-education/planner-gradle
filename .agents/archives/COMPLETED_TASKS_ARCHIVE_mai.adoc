@@ -69,3 +69,7 @@
 - [x] Remplacer `ChatLanguageModel` par `ChatModel` (import + type retour) dans OllamaBridge.kt
 - [x] Restaurer syntaxe `version` dans build.gradle.kts (accident session 007)
 - [x] Compilation OK, publishToMavenLocal OK
+
+== Session 105 — Renommage façade conventions components (2027-01-02)
+
+Plugin id `education.cccp.build.components.plugin`/`.components.library` dans `build.gradle.kts`, `CHANGELOG.md` aligné ; aucun bump/publication/tag ; rapport `.agents/sessions/105-components-facade-rename.adoc`.

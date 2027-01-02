@@ -1,34 +1,18 @@
-= Prompt de Reprise — Planner Gradle — Session 104 TERMINÉE → 105
-:session: 104
-:date: 2026-12-31
-:etat: ✅ S-104 — rollout catalogue workspace `0.0.281` + settings plugin `0.0.62` ; locks rafraîchis ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
+= PROMPT_REPRISE — planner-gradle — Session 105 (close) → 106
+:session: 105
+:date: 2027-01-02
+:etat: ✅ S-105 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
 :epic_actif: aucun
-:epic_suivant: preuve CI manuelle, release sur demande pilote, ou reliquats vague A
+:epic_suivant: instruction pilote
 
-== État (sortie de session)
+== Session 105 — Renommage façade components (2027-01-02)
 
-* Settings plugin `education.cccp.build.workspace` `0.0.62` ;
-  `workspaceConventions.catalogVersion = "0.0.281"` (racine et
-  `planner-plugin`).
-* Locks rafraîchis : `planner-plugin/gradle.lockfile` (`workspace-bom`
-  `0.279 → 0.281`), `settings-gradle.lockfile` racine et
-  `planner-plugin/settings-gradle.lockfile` alignés.
-* Gardes statiques VERTES : `verifyWorkspaceBomPin` (attendu `0.281`),
-  `verifyCentralPortalCentralized`, `verifyNoGuardDuplication`.
-* Compiles VERTS : `compileKotlin`, `compileTestKotlin`.
-* `CHANGELOG.md` mis à jour.
-* CI re-dispatchée verte (voir
-  `conventions-gradle/.agents/sessions/147-rollout-ci-results-bakery-e2e-fix.adoc`).
-* Version locale `0.0.3` inchangée ; aucune publication/tag ; surface
-  consommateur non modifiée.
-* Rapport `.agents/sessions/104-rollout-bom-0.0.281.adoc`.
-
-== Prochaine session 105
-
-* Preuve CI manuelle, release sur demande pilote, ou reliquats vague A.
+* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id alignée.
+* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
+* Rapport `.agents/sessions/105-components-facade-rename.adoc`.
 
 == Rappels
 
-* Local = Build, Tests = CI (aucun test local).
-* Zéro secret ; zéro Python ; English only code/tests ; gouvernance FR.
-* Maintenir racine et `planner-plugin` alignés (`0.0.62` / `0.281`).
+- Local = Build, Tests = CI ; zéro secret.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.
